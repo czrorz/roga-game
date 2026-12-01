@@ -358,6 +358,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       min-height: 0;
       padding: clamp(.65rem, 1.9vh, 1.35rem) var(--workbench-inline-padding);
     }
+    .workbench > [aria-labelledby="probe-heading"] {
+      --probe-column-spread: .3rem;
+      padding-inline: calc(var(--workbench-inline-padding) - var(--probe-column-spread));
+    }
     .section-heading { flex: none; text-align: center; font-weight: 500; letter-spacing: .15em; }
     .section-heading.inscribed { font-family: var(--inscription); font-weight: 400; }
     .panel-scroll {
@@ -371,7 +375,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .probe-grid, .query-expression {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--probe-gap);
+      gap: var(--probe-gap) calc(var(--probe-gap) + var(--probe-column-spread));
     }
     .probe-grid { align-content: start; grid-auto-rows: max-content; margin-top: .6rem; }
     .probe-grid .card { min-height: var(--probe-card-height); font-size: inherit; }
@@ -401,7 +405,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     .query-label .relation {
       position: absolute;
-      inset-inline-end: calc(-1 * var(--probe-gap));
+      inset-inline-end: calc(-1 * var(--probe-gap) - var(--probe-column-spread) / 2);
       inset-block-start: 50%;
       transform: translateY(-50%);
       font-family: Georgia, serif;
@@ -423,6 +427,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       align-items: center;
       min-width: 0;
       border: 2px solid transparent;
+    }
+    .query-mark {
+      position: absolute;
+      inset-inline-end: calc(-1 * var(--probe-gap) - var(--probe-column-spread) / 2);
+      inset-block-start: 50%;
+      transform: translateY(-50%);
+      font: 400 1.25rem var(--inscription);
+      pointer-events: none;
     }
     .threshold-field::after {
       position: absolute;
@@ -586,6 +598,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <label id="query-label" class="query-label" for="threshold"></label>
                 <div class="threshold-field">
                   <input id="threshold" class="threshold" type="text" inputmode="numeric" maxlength="6" spellcheck="false" enterkeyhint="go" aria-label="Query threshold, up to six digits">
+                  <span class="query-mark" aria-hidden="true">?</span>
                 </div>
                 <button class="control inscribed query-submit" type="submit" aria-label="Submit query"><span lang="la">ROGA</span></button>
               </div>
