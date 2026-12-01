@@ -427,9 +427,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       white-space: nowrap;
       transform: scale(var(--result-scale, 1));
     }
-    .inequality { display: inline-flex; align-items: baseline; gap: .33em; font-family: var(--inscription); }
-    .inequality .formula { flex-wrap: nowrap; max-width: none; }
-    .inequality > .relation { font-family: Georgia, serif; }
+    .inequality {
+      display: grid;
+      grid-template-columns: var(--evidence-formula-width, max-content) 1em var(--evidence-number-width, max-content);
+      align-items: baseline;
+      column-gap: .33em;
+      font-family: var(--inscription);
+    }
+    .inequality .formula { justify-self: end; width: max-content; flex-wrap: nowrap; max-width: none; }
+    .inequality > .relation { font-family: Georgia, serif; text-align: center; }
+    .inequality > .number { justify-self: start; width: max-content; }
 
     .resolution {
       display: grid;
@@ -1305,6 +1312,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         if (probe?.offsetHeight) {
           queryForm.style.setProperty('--query-card-height', getComputedStyle(probe).height);
         }
+        let formulaWidth = 0;
+        let numberWidth = 0;
+        for (const line of evidenceScroll.querySelectorAll('.inequality')) {
+          formulaWidth = Math.max(formulaWidth, line.firstElementChild.offsetWidth);
+          numberWidth = Math.max(numberWidth, line.lastElementChild.offsetWidth);
+        }
+        evidenceScroll.style.setProperty('--evidence-formula-width', `${formulaWidth}px`);
+        evidenceScroll.style.setProperty('--evidence-number-width', `${numberWidth}px`);
         for (const line of viewport.querySelectorAll('.result-line')) {
           const width = line.offsetWidth;
           if (width > 0) {
