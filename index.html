@@ -307,7 +307,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     .formula { flex-wrap: wrap; justify-content: center; row-gap: .18em; max-width: 100%; }
     .formula-group { white-space: nowrap; }
-    :is(.target, .card) :is(.formula, .formula-group) { column-gap: .12em; }
+    :is(.target, .card, .round-equation) :is(.formula, .formula-group) { column-gap: .12em; }
     .monomial { letter-spacing: .095em; }
 
     .answers {
@@ -505,11 +505,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     .stage-title { font: 400 clamp(1.6rem, 3.65vw, 2.6rem)/1.2 var(--inscription); letter-spacing: .07em; }
     .resolution-balance { font: 400 clamp(1.08rem, 2.2vw, 1.3rem)/1.25 var(--inscription); }
-    .round-values {
+    .round-values, .round-equation {
       display: flex;
-      gap: .75rem;
       font: 400 clamp(1.15rem, 2.4vw, 1.65rem)/1.25 var(--inscription);
     }
+    .round-values { gap: .75rem; }
+    .round-equation { align-items: baseline; gap: .33em; }
+    .round-equation > .formula { flex-wrap: nowrap; }
+    .round-equation > .relation { font-family: Georgia, serif; }
     .resolution > .control { margin-top: .35rem; }
     .answer, .control.primary {
       min-height: clamp(2.65rem, 7.8vh, 4.65rem);
@@ -623,6 +626,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <h2 class="stage-title"></h2>
       <p class="resolution-balance" hidden></p>
       <p class="round-values result-line" hidden></p>
+      <p class="round-equation result-line" hidden></p>
       <button class="control primary" type="button"></button>
     </div>
   </template>
@@ -1189,7 +1193,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           return row;
         }));
 
-        verdictEvidence.hidden = !multipleQuestions || !settling;
+        verdictEvidence.hidden = !settling || round.questionIndex + 1 === round.questions.length;
         if (!verdictEvidence.hidden) verdictEvidence.replaceChildren(inequality(round.verdict.fact));
         evidenceScroll.scrollTop = evidenceScroll.scrollHeight;
       }
@@ -1326,6 +1330,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           const values = view.querySelector('.round-values');
           values.append(...round.values.map((value, index) => element('span', null, `${letters[index]} = ${value}`)));
           values.hidden = false;
+
+          const { expression } = round.questions[round.questionIndex];
+          const equation = view.querySelector('.round-equation');
+          equation.append(
+            formula(expression),
+            element('span', 'relation', '='),
+            element('span', 'number', evaluate(expression, round.values)),
+          );
+          equation.hidden = false;
         }
         const button = view.querySelector('button');
         button.classList.add('inscribed');
