@@ -1,0 +1,1349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#f6f2e8">
+  <title>Roga</title>
+  <!--
+Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
+  <style>
+    @font-face {
+      font-family: Cinzel;
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("data:font/woff2;base64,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") format("woff2");
+    }
+
+    :root {
+      color-scheme: light;
+      --paper: #f6f2e8;
+      --ink: #292319;
+      --quiet: #6a5e50;
+      --rule: #cec3b1;
+      --red: #833829;
+      --tint: #ebe2d3;
+      --inscription: Cinzel, Georgia, "Times New Roman", serif;
+      --interface: system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.6 var(--interface);
+    }
+    button, input { font: inherit; }
+    button { color: inherit; cursor: pointer; }
+    button:disabled { cursor: default; }
+    :focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+    h1, h2, p, dl, dd, ol { margin: 0; }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .viewport {
+      position: fixed;
+      inset: 0;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      container-type: size;
+    }
+    .viewport.is-ended :is(.masthead, .workbench, .save-warning) { display: none; }
+    .viewport.is-ended .board { justify-content: center; border: 0; }
+    .viewport.is-ended .arena { height: auto; }
+    .shell {
+      display: flex;
+      flex-direction: column;
+      width: min(92%, 74rem);
+      height: 100%;
+      margin-inline: auto;
+      padding: clamp(.45rem, 1.65vh, 1rem) 0 .75rem;
+    }
+    .masthead {
+      position: relative;
+      display: grid;
+      flex: none;
+      grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+      align-items: center;
+      column-gap: clamp(.3rem, 2vw, 1.5rem);
+      padding-bottom: clamp(.45rem, 1.15vh, .8rem);
+      border-bottom: 2px solid var(--ink);
+    }
+    .masthead h1 {
+      font: 400 clamp(1.3rem, min(5.5vw, 5.7vh), 3.25rem)/1 var(--inscription);
+      letter-spacing: .1em;
+      padding-inline-start: .1em;
+    }
+    .masthead-restart {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+    .status {
+      display: grid;
+      width: min(100%, 17rem);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      text-align: center;
+      line-height: 1.25;
+    }
+    .status-right { justify-self: end; }
+    .status > div { padding: .1rem .18rem; border-inline-start: 1px solid var(--rule); }
+    .status > div:first-child { border-inline-start: 0; }
+    .status dt, .section-heading { color: var(--quiet); font-size: .875rem; }
+    .status dt { white-space: nowrap; }
+    .status dd {
+      margin-top: .15rem;
+      font: 400 clamp(.95rem, 1.85vw, 1.28rem)/1.15 var(--inscription);
+      white-space: nowrap;
+    }
+    .status .latin { font-family: var(--inscription); letter-spacing: .055em; }
+    .board {
+      display: flex;
+      flex: 1 1 0;
+      flex-direction: column;
+      min-height: 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .arena {
+      --arena-padding: clamp(.45rem, 1.4vh, 1rem);
+      display: grid;
+      flex: none;
+      min-width: 0;
+      height: min(clamp(13.5rem, 30vh, 17rem), 52cqh);
+      padding: var(--arena-padding) .35rem;
+      place-items: center;
+      text-align: center;
+    }
+    .arena:focus { outline: none; }
+    .question, .resolution, .draft { width: min(100%, 46rem); min-width: 0; }
+    .question {
+      display: flex;
+      flex-direction: column;
+      align-self: stretch;
+      margin-block-end: calc(-1 * var(--arena-padding));
+    }
+    .question::before { content: ""; flex: 1; }
+    .number { font-family: var(--inscription); }
+    .target {
+      margin: 0 0 clamp(.65rem, 2.4vh, 1.55rem);
+      font-size: clamp(2rem, min(8vw, 8.5vh), 4.8rem);
+      font-weight: 400;
+      line-height: 1.2;
+    }
+    .target.long-expression { font-size: clamp(1.42rem, min(5.3vw, 6.2vh), 3.4rem); }
+    .formula, .formula-group {
+      display: inline-flex;
+      align-items: baseline;
+      column-gap: .28em;
+      font-family: var(--inscription);
+      font-weight: 400;
+    }
+    .formula { flex-wrap: wrap; justify-content: center; row-gap: .18em; max-width: 100%; }
+    .formula-group { white-space: nowrap; }
+    .monomial { letter-spacing: .095em; }
+
+    .answers {
+      display: grid;
+      width: min(100%, 26rem);
+      margin-inline: auto;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .75rem;
+    }
+    .answer {
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      gap: .42em;
+      min-width: 0;
+      border: 2px solid var(--rule);
+      background: transparent;
+      padding: clamp(.45rem, 1.35vh, .85rem) .25rem;
+      font: 400 clamp(1.5rem, min(5vw, 5.6vh), 2.6rem)/1.05 var(--inscription);
+      transition: background-color .15s, border-color .15s;
+    }
+    .answer .relation { font-family: Georgia, serif; font-size: 1.15em; }
+    .answer:hover, .card:not(:disabled):hover { background: var(--tint); border-color: var(--red); }
+    .question-stake {
+      display: grid;
+      flex: 1 0 auto;
+      place-items: center;
+      padding-block: .35rem;
+      font: 400 .95rem/1.2 var(--inscription);
+    }
+
+    .workbench {
+      --probe-gap: .4rem;
+      --probe-card-height: clamp(2.15rem, 6.3vh, 3.3rem);
+      --workbench-font-size: 1.25rem;
+      display: grid;
+      flex: 1 1 0;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: minmax(0, 1fr);
+      min-height: 0;
+      border-top: 1px solid var(--rule);
+      font-size: var(--workbench-font-size);
+    }
+    .workbench > section {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      padding: clamp(.65rem, 1.9vh, 1.35rem) clamp(.35rem, 2.1vw, 1.8rem);
+    }
+    .section-heading { flex: none; text-align: center; font-weight: 500; letter-spacing: .15em; }
+    .section-heading.inscribed { font-family: var(--inscription); font-weight: 400; }
+    .panel-scroll {
+      min-height: 0;
+      overflow: hidden auto;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+      touch-action: pan-y;
+    }
+    .panel-scroll::-webkit-scrollbar { display: none; }
+    .probe-grid, .query-expression {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--probe-gap);
+    }
+    .probe-grid { align-content: start; grid-auto-rows: max-content; margin-top: .6rem; }
+    .probe-grid .card { min-height: var(--probe-card-height); font-size: inherit; }
+    .probe-grid .card:focus-visible { outline-offset: -4px; }
+    .card {
+      display: grid;
+      place-items: center;
+      min-width: 0;
+      padding: .32rem .18rem;
+      border: 2px solid var(--rule);
+      background: var(--paper);
+      font-size: 1.12rem;
+      line-height: 1.22;
+      transition: background-color .15s, border-color .15s;
+    }
+    .card[aria-pressed="true"] { background: var(--tint); border-color: var(--red); }
+    .card:disabled { background: transparent; color: var(--quiet); }
+    .card.is-undrawn { border-color: transparent; opacity: .5; }
+    .query-form { flex: none; margin-top: .65rem; }
+    .query-expression { align-items: center; }
+    .query-label {
+      position: relative;
+      display: grid;
+      min-width: 0;
+      place-items: center;
+      padding-inline: .35em;
+    }
+    .query-label .relation {
+      position: absolute;
+      inset-inline-end: calc(-1 * var(--probe-gap));
+      inset-block-start: 50%;
+      transform: translateY(-50%);
+      font-family: Georgia, serif;
+    }
+    .threshold-field, .query-submit { height: var(--query-card-height, var(--probe-card-height)); }
+    .query-expression > .query-submit {
+      display: grid;
+      min-width: 0;
+      min-height: 0;
+      place-items: center;
+      padding: 0 .1rem;
+      border-width: 2px;
+      font-size: inherit;
+    }
+    .threshold-field {
+      position: relative;
+      display: grid;
+      grid-column: 2;
+      align-items: center;
+      min-width: 0;
+      border: 2px solid transparent;
+    }
+    .threshold-field::after {
+      position: absolute;
+      inset-inline: .5rem;
+      inset-block-end: .28rem;
+      height: 1px;
+      background: var(--rule);
+      pointer-events: none;
+      content: "";
+    }
+    .threshold-field:focus-within::after { background: var(--red); }
+    .threshold {
+      min-width: 0;
+      width: 100%;
+      padding: .1rem .18rem;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--ink);
+      font: 400 var(--workbench-font-size)/1.22 var(--inscription);
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+    .threshold:focus { outline: none; }
+    .control {
+      min-height: 2.5rem;
+      padding: .46rem .85rem;
+      background: transparent;
+      border: 1px solid var(--rule);
+      font-size: .9rem;
+    }
+    .control:hover { background: var(--tint); border-color: var(--red); }
+    .control.inscribed { font-family: var(--inscription); letter-spacing: .085em; }
+    .control.primary { color: var(--paper); background: var(--ink); border-color: var(--ink); min-width: 8rem; }
+    .control.primary:hover { background: var(--red); border-color: var(--red); }
+    .restart-dialog {
+      max-width: calc(100% - 1.5rem);
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+    .restart-dialog::backdrop { background: rgb(41 35 25 / .10); }
+    .restart-dialog > button { display: block; }
+
+    .evidence-scroll { margin-top: .5rem; }
+    .evidence-list {
+      list-style: none;
+      padding: 0;
+    }
+    .evidence-list li, .verdict-evidence {
+      min-width: 0;
+      padding: .2rem 0;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+    }
+    .result-line {
+      justify-self: unsafe center;
+      width: max-content;
+      white-space: nowrap;
+      transform: scale(var(--result-scale, 1));
+    }
+    .inequality { display: inline-flex; align-items: baseline; gap: .33em; font-family: var(--inscription); }
+    .inequality .formula { flex-wrap: nowrap; max-width: none; }
+    .inequality > .relation { font-family: Georgia, serif; }
+
+    .resolution {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      gap: .18rem;
+    }
+    .stage-title { font: 400 clamp(1.6rem, 3.65vw, 2.6rem)/1.2 var(--inscription); letter-spacing: .07em; }
+    .resolution-balance { font: 400 clamp(1.08rem, 2.2vw, 1.3rem)/1.25 var(--inscription); }
+    .round-values {
+      display: flex;
+      gap: .75rem;
+      font: 400 clamp(.88rem, 1.85vw, 1.1rem)/1.25 var(--inscription);
+    }
+    .resolution > button { margin-top: .35rem; }
+    .save-warning {
+      position: absolute;
+      inset-inline-end: .6rem;
+      inset-block-end: .35rem;
+      color: var(--red);
+      font-size: .8rem;
+    }
+    .draft-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin-top: .8rem; }
+    .draft-options .card { min-height: clamp(3.4rem, 10vh, 6rem); font-size: clamp(1rem, 2.35vw, 1.65rem); }
+
+    @media (max-width: 680px) {
+      .arena { --arena-padding: .4rem; height: min(clamp(12.75rem, 28vh, 15rem), 52cqh); }
+      .masthead { column-gap: .3rem; }
+      .masthead h1 { letter-spacing: .075em; padding-inline-start: .075em; }
+      .status dt, .section-heading { font-size: clamp(.52rem, 1.8vw, .75rem); }
+      .status dd { font-size: .9rem; }
+      .status > div { padding-inline: .04rem; }
+      .status .latin { letter-spacing: .025em; }
+      .workbench { --workbench-font-size: clamp(.78rem, 3.65vw, 1.05rem); }
+      .evidence-list, .verdict-evidence { font-size: max(1rem, var(--workbench-font-size)); }
+    }
+    @container (max-height: 25rem) {
+      .arena { --arena-padding: .25rem; }
+      .target { margin-block-end: .35rem; font-size: clamp(1.42rem, 7cqh, 2rem); }
+      .answer { padding-block: .3rem; }
+      .workbench > section { padding-block: .25rem; }
+      .query-form { margin-top: .35rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main id="viewport" class="viewport">
+    <div class="shell">
+      <header class="masthead">
+        <dl class="status">
+          <div><dt class="latin" aria-label="Round"><span lang="la">GRADVS</span></dt><dd id="round-status"></dd></div>
+          <div><dt class="latin" aria-label="Question"><span lang="la">QVAESTIO</span></dt><dd id="question-status"></dd></div>
+        </dl>
+        <h1 lang="la">ROGA</h1>
+        <dl class="status status-right">
+          <div><dt class="latin" aria-label="Queries remaining"><span lang="la">ROGANDA</span></dt><dd id="query-status"></dd></div>
+          <div><dt class="latin" aria-label="Capital"><span lang="la">AES</span></dt><dd id="aes-status"></dd></div>
+        </dl>
+        <button id="restart-run" class="masthead-restart" type="button" aria-label="Restart run" aria-haspopup="dialog"></button>
+      </header>
+
+      <div class="board">
+        <section id="arena" class="arena" tabindex="-1" aria-label="Arena"></section>
+        <aside class="workbench" aria-label="Probes and evidence">
+          <section aria-labelledby="probe-heading">
+            <h2 id="probe-heading" class="section-heading inscribed" aria-label="Probes"><span lang="la">SPECILLA</span></h2>
+            <div id="hand" class="probe-grid panel-scroll" tabindex="0" role="group" aria-labelledby="probe-heading"></div>
+            <form id="query-form" class="query-form" autocomplete="off" novalidate hidden>
+              <div class="query-expression">
+                <label id="query-label" class="query-label" for="threshold"></label>
+                <div class="threshold-field">
+                  <input id="threshold" class="threshold" type="text" inputmode="numeric" maxlength="6" spellcheck="false" enterkeyhint="go" aria-label="Query threshold, up to six digits">
+                </div>
+                <button class="control inscribed query-submit" type="submit" aria-label="Submit query"><span lang="la">ROGA</span></button>
+              </div>
+            </form>
+          </section>
+          <section aria-labelledby="evidence-heading">
+            <h2 id="evidence-heading" class="section-heading inscribed" aria-label="Evidence this round"><span lang="la">INDICIA</span></h2>
+            <div id="evidence-scroll" class="evidence-scroll panel-scroll" tabindex="0" role="group" aria-labelledby="evidence-heading">
+              <ol id="evidence-list" class="evidence-list" role="list"></ol>
+              <p id="verdict-evidence" class="verdict-evidence" hidden></p>
+            </div>
+          </section>
+        </aside>
+      </div>
+      <p id="announcement" class="visually-hidden" role="status" aria-atomic="true"></p>
+      <noscript><p>Enable JavaScript to play Roga.</p></noscript>
+    </div>
+    <p id="save-warning" class="save-warning" role="status" hidden>Save unavailable.</p>
+  </main>
+
+  <dialog id="restart-dialog" class="restart-dialog" aria-label="Restart the current run?" autofocus>
+    <button id="confirm-restart" class="control primary inscribed" type="button" aria-label="Abandon this run and start over"><span lang="la">ITERVM</span></button>
+  </dialog>
+
+  <template id="question-template">
+    <div class="question">
+      <h2 class="target"></h2>
+      <div class="answers" aria-label="Choose an answer">
+        <button class="answer" type="button" data-side="above"><span class="relation">&gt;</span><span class="number"></span></button>
+        <button class="answer" type="button" data-side="below"><span class="relation">&lt;</span><span class="number"></span></button>
+      </div>
+      <p class="question-stake"></p>
+    </div>
+  </template>
+
+  <template id="resolution-template">
+    <div class="resolution">
+      <h2 class="stage-title"></h2>
+      <p class="resolution-balance" hidden></p>
+      <p class="round-values result-line" hidden></p>
+      <button class="control primary" type="button"></button>
+    </div>
+  </template>
+
+  <template id="draft-template">
+    <div class="draft">
+      <h2 class="stage-title" aria-label="Choose one probe"><span lang="la">ELIGE SPECILLVM</span></h2>
+      <div class="draft-options" aria-label="Choose one of three probes"></div>
+    </div>
+  </template>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const settings = {
+        rounds: 20,
+        startingCapital: 1,
+        higherStake: { fromRound: 11, amount: 2 },
+        lossMultiplier: 2,
+        handLimits: [
+          { through: 7, limit: 5 },
+          { through: 9, limit: 6 },
+          { through: 11, limit: 7 },
+          { through: 14, limit: 8 },
+          { through: 18, limit: 9 },
+          { through: 20, limit: 10 },
+        ],
+        domain: [1, 10],
+        medianSamples: 4096,
+        openingProbes: [[[0], [1]]],
+        tutorialBoundary: 11,
+        probe: { maxTerms: 3, maxDegree: 3, maxLetters: 6, decay: .65 },
+        difficulty: [
+          { through: 1, variables: 2, questions: 1, queries: 1, terms: [2, 2], degree: 1 },
+          { through: 4, variables: 2, questions: 1, queries: 2, terms: [1, 3], degree: 2 },
+          { through: 8, variables: 3, questions: 2, queries: 4, terms: [2, 4], degree: 2 },
+          { through: 12, variables: 4, questions: 2, queries: 5, terms: [2, 5], degree: 3 },
+          { through: 16, variables: 5, questions: 3, queries: 6, terms: [2, 6], degree: 3 },
+          { through: 20, variables: 6, questions: 3, queries: 6, terms: [2, 6], degree: 3 },
+        ],
+      };
+
+      const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      const saveKey = 'conicio.run.v1';
+      const get = (id) => document.getElementById(id);
+      const viewport = get('viewport');
+      const shell = viewport.firstElementChild;
+      const arena = get('arena');
+      const restartRun = get('restart-run');
+      const restartDialog = get('restart-dialog');
+      const hand = get('hand');
+      const queryForm = get('query-form');
+      const queryLabel = get('query-label');
+      const threshold = get('threshold');
+      const evidenceScroll = get('evidence-scroll');
+      const evidenceList = get('evidence-list');
+      const verdictEvidence = get('verdict-evidence');
+      const announcement = get('announcement');
+      const saveWarning = get('save-warning');
+      let run;
+      let random;
+
+      function createRandomStreams(savedSeeds) {
+        const seeds = new Uint32Array(5);
+        if (savedSeeds) {
+          seeds.set(savedSeeds);
+        } else if (globalThis.crypto?.getRandomValues) {
+          globalThis.crypto.getRandomValues(seeds);
+        } else {
+          for (let i = 0; i < seeds.length; i++) seeds[i] = Math.floor(Math.random() * 0x100000000);
+        }
+        const stream = (index) => () => {
+          const seed = seeds[index] = (seeds[index] + 0x6d2b79f5) >>> 0;
+          let mixed = Math.imul(seed ^ (seed >>> 15), seed | 1);
+          mixed ^= mixed + Math.imul(mixed ^ (mixed >>> 7), mixed | 61);
+          return ((mixed ^ (mixed >>> 14)) >>> 0) / 0x100000000;
+        };
+        return {
+          seeds,
+          secrets: stream(0),
+          targets: stream(1),
+          medians: stream(2),
+          drafts: stream(3),
+          hands: stream(4),
+        };
+      }
+
+      function integer(minimum, maximum, source) {
+        return minimum + Math.floor(source() * (maximum - minimum + 1));
+      }
+
+      function shuffled(items, source) {
+        const result = items.slice();
+        for (let end = result.length - 1; end > 0; end--) {
+          const index = integer(0, end, source);
+          [result[end], result[index]] = [result[index], result[end]];
+        }
+        return result;
+      }
+
+      function termLabel(term) {
+        return term.map((index) => letters[index]).join('');
+      }
+
+      function polynomial(terms) {
+        const ordered = terms.map((term) => {
+          const variables = [...term].sort((a, b) => a - b);
+          return { variables, label: termLabel(variables) };
+        });
+        ordered.sort((a, b) => (a.label < b.label ? -1 : Number(a.label > b.label)));
+        const labels = ordered.map((term) => term.label);
+        if (new Set(labels).size !== labels.length) return null;
+        return { terms: ordered.map((term) => term.variables), labels, text: labels.join(' + ') };
+      }
+
+      const tutorialDraft = [
+        { probe: [[0]], target: [[0, 0], [1]], boundary: 36 },
+        { probe: [[1]], target: [[0], [1, 1]], boundary: 36 },
+        { probe: [[0, 0], [1]], target: [[0], [0, 0], [1]], boundary: 41 },
+      ].map(({ probe, target, boundary }) => ({
+        probe: polynomial(probe),
+        question: { expression: polynomial(target), boundary },
+      }));
+
+      function evaluate(expression, values) {
+        let sum = 0;
+        for (const term of expression.terms) {
+          let product = 1;
+          for (const variable of term) product *= values[variable];
+          sum += product;
+        }
+        return sum;
+      }
+
+      function degreeShapes(minTerms, maxTerms, maxDegree, minLetters, maxLetters) {
+        const result = [];
+        function visit(degrees, total, nextDegree) {
+          if (degrees.length >= minTerms && total >= minLetters) result.push({ degrees, total });
+          if (degrees.length === maxTerms) return;
+          for (let degree = nextDegree; degree <= maxDegree && total + degree <= maxLetters; degree++) {
+            visit([...degrees, degree], total + degree, degree);
+          }
+        }
+        visit([], 0, 1);
+        return result;
+      }
+
+      function generateTarget(rule, shapes, used) {
+        if (shapes.length === 0) throw new Error('The target settings for this round cannot cover every variable.');
+        const variables = Array.from({ length: rule.variables }, (_, index) => index);
+        for (let attempt = 0; attempt < 96; attempt++) {
+          const shape = shapes[integer(0, shapes.length - 1, random.targets)];
+          const slots = variables.slice();
+          while (slots.length < shape.total) slots.push(integer(0, rule.variables - 1, random.targets));
+          const filled = shuffled(slots, random.targets);
+          let offset = 0;
+          const terms = shape.degrees.map((degree) => {
+            const term = filled.slice(offset, offset + degree);
+            offset += degree;
+            return term;
+          });
+          const expression = polynomial(terms);
+          if (expression && !used.has(expression.text)) return expression;
+        }
+
+        const base = variables.map((variable) => [variable]);
+        const fallback = [base];
+        if (rule.degree >= 2) {
+          for (const variable of variables) {
+            fallback.push(base.map((term, index) => index === variable ? [variable, variable] : term));
+          }
+        }
+        for (const terms of fallback) {
+          if (terms.length < rule.terms[0] || terms.length > rule.terms[1]) continue;
+          const expression = polynomial(terms);
+          if (!used.has(expression.text)) return expression;
+        }
+        throw new Error('Not enough distinct targets. Adjust the term count or degree.');
+      }
+
+      function monomialPools(variableCount, maxDegree) {
+        const pools = Array.from({ length: maxDegree + 1 }, () => []);
+        function visit(variables, start) {
+          if (variables.length) pools[variables.length].push(variables);
+          if (variables.length === maxDegree) return;
+          for (let index = start; index < variableCount; index++) visit([...variables, index], index);
+        }
+        visit([], 0);
+        return pools;
+      }
+
+      function probeKey(expression) {
+        const variable = expression.terms[0][0];
+        return expression.terms.every((term) => term.every((index) => index === variable))
+          ? letters[variable]
+          : expression.text;
+      }
+
+      function generateDraft(variableCount, savedCandidates = []) {
+        const usedExpressions = new Set(run.deck.map((card) => card.expression.text));
+        const retained = savedCandidates.map((card) => {
+          const text = card.expression.text;
+          if (usedExpressions.has(text)) return null;
+          usedExpressions.add(text);
+          return card;
+        });
+        if (retained.length === 3 && retained.every(Boolean)) return savedCandidates;
+
+        const used = new Set([...run.deck, ...retained.filter(Boolean)].map((card) => probeKey(card.expression)));
+        const { maxTerms, maxDegree, maxLetters, decay } = settings.probe;
+        const pools = monomialPools(variableCount, maxDegree);
+        const shapesByLength = new Map();
+        for (const shape of degreeShapes(1, maxTerms, maxDegree, 1, maxLetters)) {
+          const counts = Array(maxDegree + 1).fill(0);
+          for (const degree of shape.degrees) counts[degree]++;
+          if (counts.some((count, degree) => count > pools[degree].length)) continue;
+          if (!shapesByLength.has(shape.total)) shapesByLength.set(shape.total, []);
+          shapesByLength.get(shape.total).push(counts);
+        }
+        const options = [...shapesByLength].sort(([a], [b]) => a - b).map(([length, shapes]) => ({
+          shapes,
+          weight: decay ** (length - 1),
+        }));
+        if (!options.length) throw new Error('The current variables and probe settings cannot produce any candidates.');
+        const totalWeight = options.reduce((total, choice) => total + choice.weight, 0);
+        function drawExpression() {
+          let ticket = random.drafts() * totalWeight;
+          let option = options[options.length - 1];
+          for (const choice of options) {
+            ticket -= choice.weight;
+            if (ticket < 0) {
+              option = choice;
+              break;
+            }
+          }
+          const counts = option.shapes[integer(0, option.shapes.length - 1, random.drafts)];
+          const terms = [];
+          for (let degree = 1; degree <= maxDegree; degree++) {
+            if (counts[degree]) terms.push(...shuffled(pools[degree], random.drafts).slice(0, counts[degree]));
+          }
+          return polynomial(terms);
+        }
+
+        return Array.from({ length: 3 }, (_, index) => {
+          if (retained[index]) return retained[index];
+
+          let expression = drawExpression();
+          for (let attempt = 1; attempt < 96 && used.has(probeKey(expression)); attempt++) {
+            expression = drawExpression();
+          }
+          if (used.has(probeKey(expression))) {
+            // The current deck sizes always leave unused single-term probes.
+            expression = pools.slice(1, maxLetters + 1).flat()
+              .map((term) => polynomial([term]))
+              .find((candidate) => !used.has(probeKey(candidate)));
+          }
+          if (!expression) throw new Error('Not enough distinct probes for this draft.');
+          used.add(probeKey(expression));
+          return newCard(expression);
+        });
+      }
+
+      function sampleValues(count, source) {
+        return Array.from({ length: count }, () => integer(...settings.domain, source));
+      }
+
+      function medianBoundary(expression, variableCount) {
+        const maximum = evaluate(expression, Array(variableCount).fill(settings.domain[1]));
+        const counts = new Uint32Array(maximum + 1);
+        const samples = settings.medianSamples;
+        for (let draw = 0; draw < samples; draw++) {
+          counts[evaluate(expression, sampleValues(variableCount, random.medians))]++;
+        }
+
+        const lowIndex = Math.floor((samples - 1) / 2);
+        const highIndex = Math.floor(samples / 2);
+        let lowerMiddle = undefined;
+        let twiceMedian = 0;
+        let cumulative = 0;
+        for (let value = 0; value < counts.length; value++) {
+          cumulative += counts[value];
+          if (lowerMiddle === undefined && cumulative > lowIndex) lowerMiddle = value;
+          if (cumulative > highIndex) {
+            twiceMedian = lowerMiddle + value;
+            break;
+          }
+        }
+
+        let best = 0;
+        let bestImbalance = Infinity;
+        let bestDistance = Infinity;
+        cumulative = 0;
+        // Scanning in ascending order also handles empty gaps and favors the smaller tied cut.
+        for (let cut = 0; cut < counts.length; cut++) {
+          cumulative += counts[cut];
+          const imbalance = Math.abs(2 * cumulative - samples);
+          const distance = Math.abs(2 * cut - twiceMedian);
+          if (imbalance < bestImbalance || (imbalance === bestImbalance && distance < bestDistance)) {
+            best = cut;
+            bestImbalance = imbalance;
+            bestDistance = distance;
+          }
+        }
+        return best;
+      }
+
+      function roundRule(number) {
+        const rule = settings.difficulty.find((stage) => number <= stage.through);
+        if (!rule) throw new Error('Missing difficulty settings for this round.');
+        return rule;
+      }
+
+      function createQuestions(number, rule, deck) {
+        if (number === 1) return [{ expression: polynomial([[0], [1]]), boundary: settings.tutorialBoundary }];
+        const used = new Set();
+        if (number === 2) {
+          for (const card of deck) used.add(card.expression.text);
+          const chosenProbe = deck[deck.length - 1].expression.text;
+          const lesson = tutorialDraft.find(({ probe }) => probe.text === chosenProbe);
+          if (lesson && !used.has(lesson.question.expression.text)) return [lesson.question];
+          // A first-round draft from an older save may have different probes.
+        }
+        const shapes = degreeShapes(...rule.terms, rule.degree, rule.variables, rule.terms[1] * rule.degree);
+        return Array.from({ length: rule.questions }, () => {
+          const expression = generateTarget(rule, shapes, used);
+          used.add(expression.text);
+          return { expression, boundary: medianBoundary(expression, rule.variables) };
+        });
+      }
+
+      function newCard(expression) {
+        if (!expression) throw new Error('A probe contains duplicate terms.');
+        return { id: run.nextCardId++, expression };
+      }
+
+      function beginRound(number, deck = run.deck) {
+        const rule = roundRule(number);
+        const { limit: handLimit } = settings.handLimits.find(({ through }) => number <= through);
+        const nextRound = {
+          number,
+          rule,
+          stake: number >= settings.higherStake.fromRound ? settings.higherStake.amount : 1,
+          values: sampleValues(rule.variables, random.secrets),
+          questions: createQuestions(number, rule, deck),
+          hand: shuffled(deck, random.hands).slice(0, handLimit),
+          questionIndex: 0,
+          remaining: rule.queries,
+          observations: [],
+          selected: null,
+          verdict: null,
+          candidates: null,
+        };
+        run.deck = deck;
+        run.round = nextRound;
+        run.phase = 'question';
+      }
+
+      function startGame(focusArena = false) {
+        random = createRandomStreams();
+        run = { aes: settings.startingCapital, nextCardId: 1, deck: [], phase: 'question', round: null };
+        run.deck = settings.openingProbes.map((terms) => newCard(polynomial(terms)));
+        beginRound(1);
+        render(focusArena);
+      }
+
+      function saveGame() {
+        const snapshot = { run, seeds: [...random.seeds], input: threshold.value };
+        if (!history.state?.[saveKey]) {
+          try {
+            localStorage.setItem(saveKey, JSON.stringify(snapshot));
+            saveWarning.hidden = true;
+            return;
+          } catch {
+            // Some browsers restrict storage for a directly opened HTML file.
+          }
+        }
+        try {
+          history.replaceState({ ...history.state, [saveKey]: snapshot }, '');
+          saveWarning.hidden = true;
+        } catch {
+          saveWarning.hidden = false;
+        }
+      }
+
+      function isSavedExpression(expression) {
+        return typeof expression?.text === 'string'
+          && Array.isArray(expression.labels)
+          && expression.labels.every((label) => typeof label === 'string')
+          && Array.isArray(expression.terms)
+          && expression.terms.length > 0
+          && expression.terms.every((term) => Array.isArray(term) && term.length > 0 && term.every(Number.isSafeInteger));
+      }
+
+      function isSavedCard(card) {
+        return Number.isSafeInteger(card?.id) && card.id > 0 && isSavedExpression(card.expression);
+      }
+
+      function isSavedFact(fact) {
+        return isSavedExpression(fact?.expression) && ['<', '>'].includes(fact.symbol) && Number.isSafeInteger(fact.limit);
+      }
+
+      function restoreGame() {
+        try {
+          const snapshot = history.state?.[saveKey] ?? JSON.parse(localStorage.getItem(saveKey));
+          const saved = snapshot?.run;
+          const round = saved?.round;
+          const seeds = snapshot?.seeds;
+          if (!round || !Array.isArray(seeds) || seeds.length !== 5) return false;
+          if (!seeds.every((seed) => Number.isInteger(seed) && seed >= 0 && seed <= 0xffffffff)) return false;
+          if (!['question', 'verdict', 'draft', 'ended'].includes(saved.phase)) return false;
+          if (!Number.isSafeInteger(saved.aes) || saved.aes < 0 || (saved.aes === 0 && saved.phase !== 'ended')) return false;
+          if (!Number.isSafeInteger(saved.nextCardId) || saved.nextCardId < 1) return false;
+          if (!Number.isInteger(round.number) || round.number < 1 || round.number > settings.rounds) return false;
+          if (!Number.isSafeInteger(round.stake) || round.stake < 1) return false;
+          if (!Number.isSafeInteger(round.remaining) || round.remaining < 0) return false;
+          if (!Array.isArray(round.values) || !round.values.length || !round.values.every(Number.isSafeInteger)) return false;
+          if (!Array.isArray(round.questions) || !Number.isInteger(round.questionIndex) || !round.questions[round.questionIndex]) return false;
+          if (!round.questions.every((question) => isSavedExpression(question?.expression) && Number.isSafeInteger(question.boundary + 1))) return false;
+          if (!Array.isArray(saved.deck) || !saved.deck.length || !saved.deck.every(isSavedCard)) return false;
+          if (!Array.isArray(round.hand) || !round.hand.length) return false;
+          if (!Array.isArray(round.observations) || !round.observations.every((entry) => isSavedFact(entry?.fact))) return false;
+
+          const settling = saved.phase === 'verdict' || saved.phase === 'ended';
+          if (settling && (!isSavedFact(round.verdict?.fact) || typeof round.verdict.correct !== 'boolean'
+            || !Number.isSafeInteger(round.verdict.capitalChange))) return false;
+          if (saved.phase === 'draft' && (!Array.isArray(round.candidates) || round.candidates.length !== 3
+            || !round.candidates.every(isSavedCard))) return false;
+
+          const cardsById = new Map(saved.deck.map((card) => [card.id, card]));
+          const restoredHand = round.hand.map((card) => cardsById.get(card?.id));
+          if (restoredHand.some((card) => !card)) return false;
+          const selected = restoredHand.find((card) => card.id === round.selected?.id);
+          round.hand = restoredHand;
+          round.selected = saved.phase === 'question' && round.remaining > 0 ? selected || null : null;
+
+          run = saved;
+          random = createRandomStreams(seeds);
+          if (saved.phase === 'draft') {
+            round.candidates = generateDraft(roundRule(round.number + 1).variables, round.candidates);
+          }
+          const input = round.selected && typeof snapshot.input === 'string' ? snapshot.input : '';
+          render(false, input);
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      function statement(expression, boundary, above) {
+        return { expression, symbol: above ? '>' : '<', limit: above ? boundary : boundary + 1 };
+      }
+
+      function roman(value) {
+        if (value === 0) return '0';
+        const symbols = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+        let output = '';
+        for (const [amount, symbol] of symbols) {
+          const count = Math.floor(value / amount);
+          output += symbol.repeat(count);
+          value %= amount;
+        }
+        return output;
+      }
+
+      function element(tag, className, value) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (value !== undefined) node.textContent = value;
+        return node;
+      }
+
+      function setInscription(node, inscription, english) {
+        const label = element('span', null, inscription);
+        label.lang = 'la';
+        node.replaceChildren(label);
+        node.setAttribute('aria-label', english);
+      }
+
+      function formula(expression) {
+        const node = element('span', 'formula');
+        node.setAttribute('role', 'math');
+        node.setAttribute('aria-label', expression.text);
+        expression.labels.forEach((label, index) => {
+          const group = element('span', 'formula-group');
+          if (index > 0) group.append(element('span', null, '+'));
+          group.append(element('span', 'monomial', label));
+          node.append(group);
+        });
+        return node;
+      }
+
+      function inequality(fact) {
+        const node = element('span', 'inequality result-line');
+        node.append(formula(fact.expression), element('span', 'relation', fact.symbol), element('span', 'number', fact.limit));
+        return node;
+      }
+
+      function inequalityText(fact) {
+        return `${fact.expression.text} ${fact.symbol} ${fact.limit}`;
+      }
+
+      function cardButton(card) {
+        const button = element('button', 'card');
+        button.type = 'button';
+        button.append(formula(card.expression));
+        return button;
+      }
+
+      function viewFrom(template) {
+        return get(template).content.firstElementChild.cloneNode(true);
+      }
+
+      function renderStatus() {
+        const round = run.round;
+        get('round-status').textContent = roman(round.number);
+        get('question-status').textContent = roman(round.questionIndex + 1);
+        get('query-status').textContent = roman(round.remaining);
+        get('aes-status').textContent = roman(run.aes);
+      }
+
+      function renderHand() {
+        const round = run.round;
+        const enabled = run.phase === 'question' && round.remaining > 0;
+        const drawn = new Set(round.hand);
+        hand.replaceChildren(...run.deck.map((card) => {
+          const undrawn = !drawn.has(card);
+          const button = cardButton(card);
+          button.disabled = !enabled || undrawn;
+          button.classList.toggle('is-undrawn', undrawn);
+          button.dataset.cardId = card.id;
+          button.setAttribute('aria-label', `Probe ${card.expression.text}`);
+          button.setAttribute('aria-pressed', String(round.selected === card));
+          if (!undrawn) button.addEventListener('click', () => selectProbe(round, card));
+          return button;
+        }));
+      }
+
+      function renderEvidence() {
+        const round = run.round;
+        const settling = run.phase === 'verdict';
+        if (!settling && run.phase !== 'question') {
+          evidenceList.replaceChildren();
+          verdictEvidence.replaceChildren();
+          verdictEvidence.hidden = true;
+          return;
+        }
+        const multipleQuestions = round.questions.length > 1;
+        const observations = settling ? round.observations.slice(0, -1) : round.observations;
+        const visible = observations.filter((entry) => multipleQuestions || entry.kind === 'probe');
+        evidenceList.replaceChildren(...visible.map((observation) => {
+          const row = element('li');
+          const source = observation.kind === 'probe' ? 'Probe' : 'Verdict';
+          const label = multipleQuestions ? `${source}, question ${observation.question}: ` : `${source}: `;
+          row.append(element('span', 'visually-hidden', label), inequality(observation.fact));
+          return row;
+        }));
+
+        verdictEvidence.hidden = !multipleQuestions || !settling;
+        if (!verdictEvidence.hidden) verdictEvidence.replaceChildren(inequality(round.verdict.fact));
+        evidenceScroll.scrollTop = evidenceScroll.scrollHeight;
+      }
+
+      function syncQueryForm() {
+        const round = run.round;
+        const canQuery = run.phase === 'question' && round.remaining > 0;
+        queryForm.hidden = !canQuery || !round.selected;
+        if (!queryForm.hidden) {
+          queryLabel.replaceChildren(formula(round.selected.expression), element('span', 'relation', '>'));
+        }
+      }
+
+      function selectProbe(round, card) {
+        if (run.phase !== 'question' || run.round !== round || round.remaining === 0 || !round.hand.includes(card)) return;
+        if (round.selected !== card) {
+          round.selected = card;
+          threshold.value = '';
+        }
+        for (const button of hand.children) {
+          button.setAttribute('aria-pressed', String(button.dataset.cardId === String(card.id)));
+        }
+        syncQueryForm();
+        saveGame();
+        threshold.focus({ preventScroll: true });
+      }
+
+      function recordObservation(kind, fact) {
+        const round = run.round;
+        round.observations.push({ kind, fact, question: round.questionIndex + 1 });
+      }
+
+      function limitThresholdInput(input) {
+        return input.replace(/\D/g, '').slice(0, 6);
+      }
+
+      function submitQuery(event) {
+        event.preventDefault();
+        const round = run.round;
+        if (run.phase !== 'question' || !round.selected || round.remaining === 0) return;
+
+        const input = threshold.value;
+        if (!/^\d{1,6}$/.test(input)) return;
+        const boundary = Number(input);
+
+        const expression = round.selected.expression;
+        const fact = statement(expression, boundary, evaluate(expression, round.values) > boundary);
+        round.remaining--;
+        recordObservation('probe', fact);
+        threshold.value = '';
+        if (round.remaining === 0) {
+          round.selected = null;
+          renderHand();
+        }
+        syncQueryForm();
+        renderStatus();
+        renderEvidence();
+        fitViewport();
+        saveGame();
+        announcement.textContent = `${inequalityText(fact)}. Queries remaining: ${round.remaining}.`;
+        if (round.remaining > 0) threshold.focus({ preventScroll: true });
+        else arena.focus({ preventScroll: true });
+      }
+
+      function questionView(round) {
+        const question = round.questions[round.questionIndex];
+        const { expression, boundary } = question;
+        const view = viewFrom('question-template');
+        const target = view.querySelector('.target');
+        target.classList.toggle('long-expression', expression.terms.length > 3);
+        target.append(formula(expression));
+        const stake = view.querySelector('.question-stake');
+        const loss = round.stake * settings.lossMultiplier;
+        stake.textContent = `+${roman(round.stake)} / −${roman(loss)}`;
+        stake.setAttribute('aria-label', `Correct answer gains ${round.stake} AES. Incorrect answer loses up to ${loss} AES.`);
+        for (const button of view.querySelectorAll('.answer')) {
+          const above = button.dataset.side === 'above';
+          const fact = statement(expression, boundary, above);
+          button.querySelector('.number').textContent = fact.limit;
+          button.setAttribute('aria-label', `Bet that ${inequalityText(fact)}`);
+          button.addEventListener('click', () => submitAnswer(round, question, above));
+        }
+        return view;
+      }
+
+      function submitAnswer(round, question, above) {
+        if (run.phase !== 'question' || run.round !== round || round.questions[round.questionIndex] !== question) return;
+        const actualAbove = evaluate(question.expression, round.values) > question.boundary;
+        const correct = above === actualAbove;
+        const fact = statement(question.expression, question.boundary, actualAbove);
+
+        const previousCapital = run.aes;
+        const change = correct ? round.stake : -round.stake * settings.lossMultiplier;
+        run.aes = Math.max(0, previousCapital + change);
+        round.verdict = { correct, fact, capitalChange: run.aes - previousCapital };
+        round.selected = null;
+        recordObservation('answer', fact);
+
+        const finalQuestion = round.questionIndex + 1 === round.questions.length;
+        run.phase = run.aes === 0 || (round.number === settings.rounds && finalQuestion) ? 'ended' : 'verdict';
+        render(true);
+      }
+
+      function advance(round, verdict) {
+        if (run.phase !== 'verdict' || run.round !== round || round.verdict !== verdict) return;
+        if (round.questionIndex + 1 < round.questions.length) {
+          round.questionIndex++;
+          round.verdict = null;
+          run.phase = 'question';
+        } else {
+          round.candidates = round.number === 1
+            ? tutorialDraft.map(({ probe }) => newCard(probe))
+            : generateDraft(roundRule(round.number + 1).variables);
+          run.phase = 'draft';
+        }
+        render(true);
+      }
+
+      function resolutionView(round) {
+        const { verdict } = round;
+        const ended = run.phase === 'ended';
+        const lastQuestion = round.questionIndex + 1 === round.questions.length;
+        const view = viewFrom('resolution-template');
+        const title = view.querySelector('h2');
+        if (ended) {
+          if (run.aes === 0) setInscription(title, 'DECOXISTI', 'Bankrupt');
+          else setInscription(title, 'FINIS', 'Run complete');
+          const balance = view.querySelector('.resolution-balance');
+          balance.textContent = `AES ${roman(run.aes)}`;
+          balance.hidden = false;
+        } else if (verdict.correct) setInscription(title, 'RECTE', 'Correct');
+        else setInscription(title, 'PERPERAM', 'Incorrect');
+        if (ended || lastQuestion) {
+          const values = view.querySelector('.round-values');
+          values.append(...round.values.map((value, index) => element('span', null, `${letters[index]} = ${value}`)));
+          values.hidden = false;
+        }
+        const button = view.querySelector('button');
+        button.classList.add('inscribed');
+        if (ended) {
+          setInscription(button, 'ITERVM', 'Play again');
+          button.addEventListener('click', () => {
+            if (run.phase === 'ended' && run.round === round) startGame(true);
+          });
+        } else {
+          if (lastQuestion) setInscription(button, 'PERGE', 'Continue');
+          else setInscription(button, 'PROXIMA', 'Next question');
+          button.addEventListener('click', () => advance(round, verdict));
+        }
+        return view;
+      }
+
+      function draftView(round) {
+        const view = viewFrom('draft-template');
+        const batch = round.candidates;
+        const options = view.querySelector('.draft-options');
+        for (const card of batch) {
+          const button = cardButton(card);
+          button.setAttribute('aria-label', `Add ${card.expression.text} to your deck`);
+          button.addEventListener('click', () => {
+            if (run.phase !== 'draft' || run.round !== round || round.candidates !== batch) return;
+            beginRound(round.number + 1, [...run.deck, card]);
+            render(true);
+          });
+          options.append(button);
+        }
+        return view;
+      }
+
+      function render(focusArena, input = '') {
+        const round = run.round;
+        const ended = run.phase === 'ended';
+        viewport.classList.toggle('is-ended', ended);
+        let view;
+        if (run.phase === 'question') view = questionView(round);
+        else if (run.phase === 'draft') view = draftView(round);
+        else view = resolutionView(round);
+        arena.replaceChildren(view);
+
+        renderStatus();
+        renderHand();
+        renderEvidence();
+        threshold.value = limitThresholdInput(input);
+        syncQueryForm();
+        announcement.textContent = '';
+        fitViewport();
+        if (focusArena) {
+          const heading = view.querySelector('h2');
+          heading.tabIndex = -1;
+          heading.focus({ preventScroll: true });
+        }
+        saveGame();
+      }
+
+      function fitViewport() {
+        const height = Math.floor(window.visualViewport?.height || window.innerHeight);
+        viewport.style.height = `${height}px`;
+        const probe = hand.lastElementChild;
+        if (probe?.offsetHeight) {
+          queryForm.style.setProperty('--query-card-height', getComputedStyle(probe).height);
+        }
+        for (const line of viewport.querySelectorAll('.result-line')) {
+          const width = line.offsetWidth;
+          if (width > 0) {
+            line.style.setProperty('--result-scale', Math.min(1, line.parentElement.clientWidth / width));
+          }
+        }
+      }
+
+      const zoomKeys = new Set(['+', '-', '=', '0', 'Add', 'Subtract']);
+      document.addEventListener('keydown', (event) => {
+        const zoom = (event.ctrlKey || event.metaKey) && zoomKeys.has(event.key);
+        if (zoom || (event.key === 'Enter' && event.repeat)) event.preventDefault();
+      });
+      viewport.addEventListener('wheel', (event) => {
+        if (event.ctrlKey || event.metaKey) event.preventDefault();
+      }, { passive: false });
+      for (const gesture of ['gesturestart', 'gesturechange']) {
+        viewport.addEventListener(gesture, (event) => event.preventDefault(), { passive: false });
+      }
+      window.addEventListener('resize', fitViewport);
+      window.visualViewport?.addEventListener('resize', fitViewport);
+      new ResizeObserver(fitViewport).observe(shell);
+      restartRun.addEventListener('click', () => restartDialog.showModal());
+      restartDialog.addEventListener('click', (event) => {
+        if (event.target === restartDialog) restartDialog.close();
+      });
+      get('confirm-restart').addEventListener('click', () => {
+        restartDialog.close();
+        startGame(true);
+      });
+      queryForm.addEventListener('submit', submitQuery);
+      threshold.addEventListener('input', () => {
+        const limited = limitThresholdInput(threshold.value);
+        if (limited !== threshold.value) threshold.value = limited;
+        saveGame();
+      });
+      if (!restoreGame()) startGame();
+      document.fonts?.ready.then(fitViewport);
+    })();
+  </script>
+</body>
+</html>
