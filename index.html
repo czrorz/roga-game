@@ -580,10 +580,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           { through: 18, limit: 9 },
           { through: 20, limit: 10 },
         ],
-        domain: [1, 10],
+        domain: [1, 6],
         medianSamples: 4096,
         openingProbes: [[[0], [1]]],
-        tutorialBoundary: 11,
+        tutorialBoundary: 7,
         probe: { maxTerms: 3, maxDegree: 3, maxLetters: 6, decay: .65 },
         difficulty: [
           { through: 1, variables: 2, questions: 1, queries: 1, terms: [2, 2], degree: 1 },
@@ -596,7 +596,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       };
 
       const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-      const saveKey = 'conicio.run.v1';
+      const saveKey = 'conicio.run.v2';
       const get = (id) => document.getElementById(id);
       const viewport = get('viewport');
       const shell = viewport.firstElementChild;
@@ -669,9 +669,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
 
       const tutorialDraft = [
-        { probe: [[0]], target: [[0, 0], [1]], boundary: 36 },
-        { probe: [[1]], target: [[0], [1, 1]], boundary: 36 },
-        { probe: [[0, 0], [1]], target: [[0], [0, 0], [1]], boundary: 41 },
+        { probe: [[0]], target: [[0, 0], [1]], boundary: 16 },
+        { probe: [[1]], target: [[0], [1, 1]], boundary: 16 },
+        { probe: [[0, 0], [1]], target: [[0], [0, 0], [1]], boundary: 19 },
       ].map(({ probe, target, boundary }) => ({
         probe: polynomial(probe),
         question: { expression: polynomial(target), boundary },
