@@ -521,7 +521,30 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       display: flex;
       font: 400 clamp(1.15rem, 2.4vw, 1.65rem)/1.25 var(--inscription);
     }
-    .round-values { gap: .75rem; }
+    .round-values { gap: .9rem; margin-block: .2rem; }
+    .die-face {
+      display: grid;
+      grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+      place-items: center;
+      inline-size: 1.4em;
+      aspect-ratio: 1;
+      padding: .06em;
+      border: 1px solid var(--ink);
+      border-radius: .1em;
+      background: var(--paper);
+    }
+    .die-pip {
+      --pip-size: .37em;
+      inline-size: var(--pip-size);
+      block-size: var(--pip-size);
+      background: radial-gradient(
+        circle closest-side,
+        var(--ink) 0 23%,
+        transparent 35% 62%,
+        var(--ink) 73% 88%,
+        transparent 100%
+      );
+    }
     .round-equation { align-items: baseline; gap: .33em; }
     .round-equation > .formula { flex-wrap: nowrap; }
     .round-equation > .relation { font-family: Georgia, serif; }
@@ -684,6 +707,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       };
 
       const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      const diePipPositions = [
+        null,
+        [4],
+        [0, 8],
+        [0, 4, 8],
+        [0, 2, 6, 8],
+        [0, 2, 4, 6, 8],
+        [0, 2, 3, 5, 6, 8],
+      ];
       const saveKey = 'conicio.run.v2';
       const get = (id) => document.getElementById(id);
       const viewport = get('viewport');
@@ -1114,6 +1146,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         return node;
       }
 
+      function revealedDie(letter, value) {
+        const positions = diePipPositions[value];
+        const face = element('span', positions ? 'die-face' : null);
+        face.setAttribute('role', 'img');
+        face.setAttribute('aria-label', `${letter} = ${value}`);
+        if (!positions) {
+          face.textContent = value;
+          return face;
+        }
+        for (let cell = 0; cell < 9; cell++) {
+          face.append(element('span', positions.includes(cell) ? 'die-pip' : null));
+        }
+        return face;
+      }
+
       function setInscription(node, inscription, english) {
         const label = element('span', null, inscription);
         label.lang = 'la';
@@ -1341,7 +1388,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         else setInscription(title, 'PERPERAM', 'Incorrect');
         if (ended || lastQuestion) {
           const values = view.querySelector('.round-values');
-          values.append(...round.values.map((value, index) => element('span', null, `${letters[index]} = ${value}`)));
+          values.append(...round.values.map((value, index) => revealedDie(letters[index], value)));
           values.hidden = false;
 
           const { expression } = round.questions[round.questionIndex];
