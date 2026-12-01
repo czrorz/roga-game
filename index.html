@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, interactive-widget=resizes-content">
-  <meta name="theme-color" content="#f6f2e8">
+  <meta name="theme-color" content="#eeeade">
   <title>Roga</title>
   <!--
 Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel)
@@ -111,10 +111,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     :root {
       color-scheme: light;
-      --paper: #f6f2e8;
+      --paper: #eeeade;
       --ink: #292319;
-      --quiet: #6a5e50;
-      --rule: #cec3b1;
+      --quiet: #625648;
+      --rule: #c6bba9;
       --red: #833829;
       --tint: #ebe2d3;
       --inscription: Cinzel, Georgia, "Times New Roman", serif;
@@ -146,6 +146,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       white-space: nowrap;
     }
     .viewport {
+      --shell-width: min(92%, 64rem);
       position: fixed;
       inset: 0;
       height: 100vh;
@@ -159,10 +160,60 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .shell {
       display: flex;
       flex-direction: column;
-      width: min(92%, 74rem);
+      width: var(--shell-width);
       height: 100%;
       margin-inline: auto;
       padding: clamp(.45rem, 1.65vh, 1rem) 0 .75rem;
+    }
+    .page-frame { display: none; }
+
+    @media (min-width: 56rem) {
+      .viewport:not(.is-ended) {
+        --side-inner: color-mix(in srgb, var(--paper), var(--ink) 5%);
+        --side-outer: color-mix(in srgb, var(--paper), var(--ink) 10%);
+        background: linear-gradient(
+          90deg,
+          var(--side-outer),
+          var(--side-inner) calc((100% - var(--shell-width)) / 2),
+          var(--side-inner) calc((100% + var(--shell-width)) / 2),
+          var(--side-outer)
+        );
+      }
+      .viewport:not(.is-ended) .shell { background: var(--paper); }
+      .shell {
+        --pillar-band-width: clamp(1.75rem, 3.2vw, 3.5rem);
+        --pillar-stripe-span: calc(var(--pillar-band-width) - .5rem - 2px);
+        position: relative;
+      }
+      @supports (width: round(up, 1px, 1px)) {
+        .shell {
+          /* Keep the same stripe count, with room for the full width of the final stripe. */
+          --pillar-stripe-span: calc(round(up, var(--pillar-band-width) - .5rem - 2px, 8px) - 6px);
+        }
+      }
+      .viewport:not(.is-ended) .page-frame {
+        display: block;
+        position: absolute;
+        inset: 0 -2px;
+        border-inline: 2px solid var(--ink);
+        pointer-events: none;
+      }
+      .viewport:not(.is-ended) .shell::before,
+      .viewport:not(.is-ended) .shell::after {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        inline-size: var(--pillar-stripe-span);
+        background: repeating-linear-gradient(var(--pillar-direction, 90deg), var(--rule) 0 2px, transparent 2px 8px);
+        pointer-events: none;
+      }
+      .viewport:not(.is-ended) .shell::before {
+        inset-inline-end: calc(100% + var(--pillar-band-width) - var(--pillar-stripe-span));
+      }
+      .viewport:not(.is-ended) .shell::after {
+        --pillar-direction: 270deg;
+        inset-inline-start: calc(100% + var(--pillar-band-width) - var(--pillar-stripe-span));
+      }
     }
     .masthead {
       position: relative;
@@ -197,7 +248,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     .status-right { justify-self: end; }
     .status > div { padding: .1rem .18rem; border-inline-start: 1px solid var(--rule); }
-    .status > div:first-child { border-inline-start: 0; }
+    .status:not(.status-right) > div:first-child { border-inline-start: 0; }
+    .status:not(.status-right) > div:last-child { border-inline-end: 1px solid var(--rule); }
     .status dt, .section-heading { color: var(--quiet); font-size: .875rem; }
     .status dt { white-space: nowrap; }
     .status dd {
@@ -207,11 +259,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     .status .latin { font-family: var(--inscription); letter-spacing: .055em; }
     .board {
+      --arena-inline-padding: .35rem;
+      --workbench-inline-padding: clamp(.35rem, 2.1vw, 1.8rem);
+      --probe-gap: .4rem;
+      --probe-card-height: clamp(2.15rem, 6.3vh, 3.3rem);
+      --workbench-font-size: 1.25rem;
       display: flex;
       flex: 1 1 0;
       flex-direction: column;
       min-height: 0;
-      border-bottom: 1px solid var(--rule);
+      border-bottom: 2px solid var(--ink);
     }
     .arena {
       --arena-padding: clamp(.45rem, 1.4vh, 1rem);
@@ -219,12 +276,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       flex: none;
       min-width: 0;
       height: min(clamp(13.5rem, 30vh, 17rem), 52cqh);
-      padding: var(--arena-padding) .35rem;
+      padding: var(--arena-padding) var(--arena-inline-padding);
       place-items: center;
       text-align: center;
     }
     .arena:focus { outline: none; }
-    .question, .resolution, .draft { width: min(100%, 46rem); min-width: 0; }
+    .question, .resolution { width: min(100%, 46rem); min-width: 0; }
+    .draft { width: 100%; min-width: 0; }
     .question {
       display: flex;
       flex-direction: column;
@@ -235,11 +293,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .number { font-family: var(--inscription); }
     .target {
       margin: 0 0 clamp(.65rem, 2.4vh, 1.55rem);
-      font-size: clamp(2rem, min(8vw, 8.5vh), 4.8rem);
+      font-size: clamp(1.85rem, min(7.5vw, 7.8vh), 4.4rem);
       font-weight: 400;
       line-height: 1.2;
     }
-    .target.long-expression { font-size: clamp(1.42rem, min(5.3vw, 6.2vh), 3.4rem); }
+    .target.long-expression { font-size: clamp(1.35rem, min(5vw, 5.8vh), 3.15rem); }
     .formula, .formula-group {
       display: inline-flex;
       align-items: baseline;
@@ -249,28 +307,32 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     .formula { flex-wrap: wrap; justify-content: center; row-gap: .18em; max-width: 100%; }
     .formula-group { white-space: nowrap; }
+    :is(.target, .card) :is(.formula, .formula-group) { column-gap: .12em; }
     .monomial { letter-spacing: .095em; }
 
     .answers {
       display: grid;
-      width: min(100%, 26rem);
+      width: min(100%, 27rem);
       margin-inline: auto;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: .75rem;
+      grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+      gap: clamp(.4rem, 3.8vw, 1.15rem);
     }
     .answer {
-      display: flex;
-      justify-content: center;
-      align-items: baseline;
-      gap: .42em;
+      display: grid;
+      place-items: center;
       min-width: 0;
       border: 2px solid var(--rule);
       background: transparent;
-      padding: clamp(.45rem, 1.35vh, .85rem) .25rem;
-      font: 400 clamp(1.5rem, min(5vw, 5.6vh), 2.6rem)/1.05 var(--inscription);
+      padding-inline: .25rem;
       transition: background-color .15s, border-color .15s;
     }
-    .answer .relation { font-family: Georgia, serif; font-size: 1.15em; }
+    .answer-boundary {
+      align-self: center;
+      inline-size: 4ch;
+      font: 400 clamp(1.7rem, min(6vw, 6.7vh), 3.1rem)/1.05 var(--inscription);
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
     .answer:hover, .card:not(:disabled):hover { background: var(--tint); border-color: var(--red); }
     .question-stake {
       display: grid;
@@ -281,15 +343,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 
     .workbench {
-      --probe-gap: .4rem;
-      --probe-card-height: clamp(2.15rem, 6.3vh, 3.3rem);
-      --workbench-font-size: 1.25rem;
       display: grid;
       flex: 1 1 0;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-rows: minmax(0, 1fr);
       min-height: 0;
-      border-top: 1px solid var(--rule);
+      border-top: 2px solid var(--ink);
       font-size: var(--workbench-font-size);
     }
     .workbench > section {
@@ -297,7 +356,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       flex-direction: column;
       min-width: 0;
       min-height: 0;
-      padding: clamp(.65rem, 1.9vh, 1.35rem) clamp(.35rem, 2.1vw, 1.8rem);
+      padding: clamp(.65rem, 1.9vh, 1.35rem) var(--workbench-inline-padding);
     }
     .section-heading { flex: none; text-align: center; font-weight: 500; letter-spacing: .15em; }
     .section-heading.inscribed { font-family: var(--inscription); font-weight: 400; }
@@ -397,7 +456,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     .control:hover { background: var(--tint); border-color: var(--red); }
     .control.inscribed { font-family: var(--inscription); letter-spacing: .085em; }
-    .control.primary { color: var(--paper); background: var(--ink); border-color: var(--ink); min-width: 8rem; }
+    .control.primary { color: var(--paper); background: var(--ink); border-color: var(--ink); inline-size: max(8rem, 7.5em); }
     .control.primary:hover { background: var(--red); border-color: var(--red); }
     .restart-dialog {
       max-width: calc(100% - 1.5rem);
@@ -449,9 +508,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .round-values {
       display: flex;
       gap: .75rem;
-      font: 400 clamp(.88rem, 1.85vw, 1.1rem)/1.25 var(--inscription);
+      font: 400 clamp(1.15rem, 2.4vw, 1.65rem)/1.25 var(--inscription);
     }
-    .resolution > button { margin-top: .35rem; }
+    .resolution > .control { margin-top: .35rem; }
+    .answer, .control.primary {
+      min-height: clamp(2.65rem, 7.8vh, 4.65rem);
+      padding-block: clamp(.45rem, 1.35vh, .85rem);
+      font: 400 clamp(.82rem, 3.4vw, 1.4rem)/1.15 var(--inscription);
+      letter-spacing: .075em;
+    }
     .save-warning {
       position: absolute;
       inset-inline-end: .6rem;
@@ -459,8 +524,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       color: var(--red);
       font-size: .8rem;
     }
-    .draft-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin-top: .8rem; }
-    .draft-options .card { min-height: clamp(3.4rem, 10vh, 6rem); font-size: clamp(1rem, 2.35vw, 1.65rem); }
+    .draft .stage-title { font-size: clamp(1.25rem, 2.85vw, 1.9rem); }
+    .draft-options {
+      /* Match the content width of one workbench column. */
+      width: calc(50% + var(--arena-inline-padding) - 2 * var(--workbench-inline-padding));
+      margin: .8rem auto 0;
+      font-size: var(--workbench-font-size);
+    }
 
     @media (max-width: 680px) {
       .arena { --arena-padding: .4rem; height: min(clamp(12.75rem, 28vh, 15rem), 52cqh); }
@@ -470,13 +540,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .status dd { font-size: .9rem; }
       .status > div { padding-inline: .04rem; }
       .status .latin { letter-spacing: .025em; }
-      .workbench { --workbench-font-size: clamp(.78rem, 3.65vw, 1.05rem); }
+      .board { --workbench-font-size: clamp(.78rem, 3.65vw, 1.05rem); }
       .evidence-list, .verdict-evidence { font-size: max(1rem, var(--workbench-font-size)); }
     }
     @container (max-height: 25rem) {
       .arena { --arena-padding: .25rem; }
-      .target { margin-block-end: .35rem; font-size: clamp(1.42rem, 7cqh, 2rem); }
-      .answer { padding-block: .3rem; }
+      .target { margin-block-end: .35rem; font-size: clamp(1.35rem, 6.6cqh, 1.85rem); }
+      .answer, .control.primary { min-height: 2.4rem; padding-block: .3rem; }
       .workbench > section { padding-block: .25rem; }
       .query-form { margin-top: .35rem; }
     }
@@ -488,6 +558,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <body>
   <main id="viewport" class="viewport">
     <div class="shell">
+      <div class="page-frame" aria-hidden="true"></div>
       <header class="masthead">
         <dl class="status">
           <div><dt class="latin" aria-label="Round"><span lang="la">GRADVS</span></dt><dd id="round-status"></dd></div>
@@ -530,18 +601,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <noscript><p>Enable JavaScript to play Roga.</p></noscript>
     </div>
     <p id="save-warning" class="save-warning" role="status" hidden>Save unavailable.</p>
+    <dialog id="restart-dialog" class="restart-dialog" aria-label="Restart the current run?" autofocus>
+      <button id="confirm-restart" class="control primary inscribed" type="button" aria-label="Abandon this run and start over"><span lang="la">ITERVM</span></button>
+    </dialog>
   </main>
-
-  <dialog id="restart-dialog" class="restart-dialog" aria-label="Restart the current run?" autofocus>
-    <button id="confirm-restart" class="control primary inscribed" type="button" aria-label="Abandon this run and start over"><span lang="la">ITERVM</span></button>
-  </dialog>
 
   <template id="question-template">
     <div class="question">
       <h2 class="target"></h2>
-      <div class="answers" aria-label="Choose an answer">
-        <button class="answer" type="button" data-side="above"><span class="relation">&gt;</span><span class="number"></span></button>
-        <button class="answer" type="button" data-side="below"><span class="relation">&lt;</span><span class="number"></span></button>
+      <div class="answers" role="group" aria-label="Choose an answer">
+        <button class="answer" type="button" data-side="below"><span lang="la">SVMMVM</span></button>
+        <span class="answer-boundary" aria-hidden="true"></span>
+        <button class="answer" type="button" data-side="above"><span lang="la">PLVS</span></button>
       </div>
       <p class="question-stake"></p>
     </div>
@@ -559,7 +630,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <template id="draft-template">
     <div class="draft">
       <h2 class="stage-title" aria-label="Choose one probe"><span lang="la">ELIGE SPECILLVM</span></h2>
-      <div class="draft-options" aria-label="Choose one of three probes"></div>
+      <div class="draft-options probe-grid" aria-label="Choose one of three probes"></div>
     </div>
   </template>
 
@@ -722,7 +793,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const fallback = [base];
         if (rule.degree >= 2) {
           for (const variable of variables) {
-            fallback.push(base.map((term, index) => index === variable ? [variable, variable] : term));
+            for (const factor of variables) {
+              fallback.push(base.map((term, index) => index === variable ? [variable, factor] : term));
+            }
           }
         }
         for (const terms of fallback) {
@@ -865,16 +938,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         return rule;
       }
 
-      function createQuestions(number, rule, deck) {
+      function createQuestions(number, rule, deck, hand) {
         if (number === 1) return [{ expression: polynomial([[0], [1]]), boundary: settings.tutorialBoundary }];
-        const used = new Set();
         if (number === 2) {
-          for (const card of deck) used.add(card.expression.text);
           const chosenProbe = deck[deck.length - 1].expression.text;
           const lesson = tutorialDraft.find(({ probe }) => probe.text === chosenProbe);
-          if (lesson && !used.has(lesson.question.expression.text)) return [lesson.question];
+          if (lesson) return [lesson.question];
           // A first-round draft from an older save may have different probes.
         }
+        const used = new Set(number >= 4 ? hand.map((card) => card.expression.text) : []);
         const shapes = degreeShapes(...rule.terms, rule.degree, rule.variables, rule.terms[1] * rule.degree);
         return Array.from({ length: rule.questions }, () => {
           const expression = generateTarget(rule, shapes, used);
@@ -891,13 +963,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       function beginRound(number, deck = run.deck) {
         const rule = roundRule(number);
         const { limit: handLimit } = settings.handLimits.find(({ through }) => number <= through);
+        const hand = shuffled(deck, random.hands).slice(0, handLimit);
         const nextRound = {
           number,
           rule,
           stake: number >= settings.higherStake.fromRound ? settings.higherStake.amount : 1,
           values: sampleValues(rule.variables, random.secrets),
-          questions: createQuestions(number, rule, deck),
-          hand: shuffled(deck, random.hands).slice(0, handLimit),
+          questions: createQuestions(number, rule, deck, hand),
+          hand,
           questionIndex: 0,
           remaining: rule.queries,
           observations: [],
@@ -1044,14 +1117,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         return node;
       }
 
+      function factForDisplay(fact) {
+        return fact.symbol === '<' ? { ...fact, symbol: '≤', limit: fact.limit - 1 } : fact;
+      }
+
       function inequality(fact) {
+        const { expression, symbol, limit } = factForDisplay(fact);
         const node = element('span', 'inequality result-line');
-        node.append(formula(fact.expression), element('span', 'relation', fact.symbol), element('span', 'number', fact.limit));
+        node.append(formula(expression), element('span', 'relation', symbol), element('span', 'number', limit));
         return node;
       }
 
       function inequalityText(fact) {
-        return `${fact.expression.text} ${fact.symbol} ${fact.limit}`;
+        const { expression, symbol, limit } = factForDisplay(fact);
+        return `${expression.text} ${symbol} ${limit}`;
       }
 
       function cardButton(card) {
@@ -1182,15 +1261,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const target = view.querySelector('.target');
         target.classList.toggle('long-expression', expression.terms.length > 3);
         target.append(formula(expression));
+      view.querySelector('.answer-boundary').textContent = boundary;
         const stake = view.querySelector('.question-stake');
         const loss = round.stake * settings.lossMultiplier;
         stake.textContent = `+${roman(round.stake)} / −${roman(loss)}`;
         stake.setAttribute('aria-label', `Correct answer gains ${round.stake} AES. Incorrect answer loses up to ${loss} AES.`);
         for (const button of view.querySelectorAll('.answer')) {
           const above = button.dataset.side === 'above';
-          const fact = statement(expression, boundary, above);
-          button.querySelector('.number').textContent = fact.limit;
-          button.setAttribute('aria-label', `Bet that ${inequalityText(fact)}`);
+        const comparison = above ? 'greater than' : 'at most';
+        button.setAttribute('aria-label', `Bet that ${expression.text} is ${comparison} ${boundary}`);
           button.addEventListener('click', () => submitAnswer(round, question, above));
         }
         return view;
