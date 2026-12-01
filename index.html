@@ -530,8 +530,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       aspect-ratio: 1;
       padding: .06em;
       border: 1px solid var(--ink);
-      border-radius: .1em;
+      border-radius: .05em;
       background: var(--paper);
+      box-shadow: inset 0 0 0 .25px var(--ink);
     }
     .die-pip {
       --pip-size: .37em;
@@ -549,6 +550,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .round-equation > .formula { flex-wrap: nowrap; }
     .round-equation > .relation { font-family: Georgia, serif; }
     .resolution > .control { margin-top: .35rem; }
+    .resolution.round-end > .control { margin-top: .15rem; }
     .answer, .control.primary {
       min-height: clamp(2.65rem, 7.8vh, 4.65rem);
       padding-block: clamp(.45rem, 1.35vh, .85rem);
@@ -1408,8 +1410,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             if (run.phase === 'ended' && run.round === round) startGame(true);
           });
         } else {
-          if (lastQuestion) setInscription(button, 'PERGE', 'Continue');
-          else setInscription(button, 'PROXIMA', 'Next question');
+          if (lastQuestion) {
+            view.classList.add('round-end');
+            setInscription(button, 'PERGE', 'Continue');
+          } else setInscription(button, 'PROXIMA', 'Next question');
           button.addEventListener('click', () => advance(round, verdict));
         }
         return view;
