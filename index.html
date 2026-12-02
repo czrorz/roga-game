@@ -230,7 +230,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       letter-spacing: .1em;
       padding-inline-start: .1em;
     }
-    .masthead-restart {
+    .masthead-pause {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -470,14 +470,39 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .control.inscribed { font-family: var(--inscription); letter-spacing: .085em; }
     .control.primary { color: var(--paper); background: var(--ink); border-color: var(--ink); inline-size: max(8rem, 7.5em); }
     .control.primary:hover { background: var(--red); border-color: var(--red); }
-    .restart-dialog {
-      max-width: calc(100% - 1.5rem);
+    .pause-dialog {
+      inline-size: min(34rem, calc(100% - 1.5rem));
+      max-inline-size: none;
+      max-block-size: calc(100% - 1.5rem);
       padding: 0;
       border: 0;
       background: transparent;
     }
-    .restart-dialog::backdrop { background: rgb(41 35 25 / .10); }
-    .restart-dialog > button { display: block; }
+    .pause-dialog[open] {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      justify-items: center;
+      gap: .75rem;
+    }
+    .pause-dialog::backdrop { background: rgb(41 35 25 / .10); }
+    .pause-guide {
+      inline-size: 100%;
+      padding: clamp(.85rem, 3vw, 1.4rem);
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 1rem/1.5 var(--inscription);
+      text-transform: uppercase;
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+    .pause-guide h2 {
+      margin-block-end: .65rem;
+      font-size: 1.3rem;
+      font-weight: 400;
+      text-align: center;
+    }
+    .pause-guide p + p { margin-block-start: .65rem; }
 
     .evidence-scroll { margin-top: .5rem; }
     .evidence-list {
@@ -609,7 +634,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <div><dt class="latin" aria-label="Queries remaining"><span lang="la">ROGANDA</span></dt><dd id="query-status"></dd></div>
           <div><dt class="latin" aria-label="Capital"><span lang="la">AES</span></dt><dd id="aes-status"></dd></div>
         </dl>
-        <button id="restart-run" class="masthead-restart" type="button" aria-label="Restart run" aria-haspopup="dialog"></button>
+        <button id="open-pause" class="masthead-pause" type="button" aria-label="Pause game" aria-haspopup="dialog"></button>
       </header>
 
       <div class="board">
@@ -642,7 +667,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <noscript><p>Enable JavaScript to play Roga.</p></noscript>
     </div>
     <p id="save-warning" class="save-warning" role="status" hidden>Save unavailable.</p>
-    <dialog id="restart-dialog" class="restart-dialog" aria-label="Restart the current run?" autofocus>
+    <dialog id="pause-dialog" class="pause-dialog" aria-label="Pause menu" autofocus>
+      <section class="pause-guide" aria-labelledby="guide-heading" tabindex="0">
+        <h2 id="guide-heading">How to play</h2>
+        <p>Each letter has a hidden value from 1 to 6 for the round. The target and the probes are polynomials in those letters.</p>
+        <p>Pick a probe, type a number, and press Enter to see if the probe's value is above it.</p>
+        <p>Bet left if you think the target is at or below the middle number, or right otherwise.</p>
+      </section>
       <button id="confirm-restart" class="control primary inscribed" type="button" aria-label="Abandon this run and start over"><span lang="la">ITERVM</span></button>
     </dialog>
   </main>
@@ -653,7 +684,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="answers" role="group" aria-label="Choose an answer">
         <button class="answer" type="button" data-side="below"><span lang="la">SVMMVM</span></button>
         <span class="answer-boundary" aria-hidden="true"></span>
-        <button class="answer" type="button" data-side="above"><span lang="la">PLVS</span></button>
+        <button class="answer" type="button" data-side="above"><span lang="la">VLTRA</span></button>
       </div>
       <p class="question-stake"></p>
     </div>
@@ -727,8 +758,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const viewport = get('viewport');
       const shell = viewport.firstElementChild;
       const arena = get('arena');
-      const restartRun = get('restart-run');
-      const restartDialog = get('restart-dialog');
+      const openPause = get('open-pause');
+      const pauseDialog = get('pause-dialog');
       const hand = get('hand');
       const queryForm = get('query-form');
       const queryLabel = get('query-label');
@@ -1515,12 +1546,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       window.addEventListener('resize', fitViewport);
       window.visualViewport?.addEventListener('resize', fitViewport);
       new ResizeObserver(fitViewport).observe(shell);
-      restartRun.addEventListener('click', () => restartDialog.showModal());
-      restartDialog.addEventListener('click', (event) => {
-        if (event.target === restartDialog) restartDialog.close();
+      openPause.addEventListener('click', () => pauseDialog.showModal());
+      pauseDialog.addEventListener('click', (event) => {
+        if (event.target === pauseDialog) pauseDialog.close();
       });
       get('confirm-restart').addEventListener('click', () => {
-        restartDialog.close();
+        pauseDialog.close();
         startGame(true);
       });
       queryForm.addEventListener('submit', submitQuery);
