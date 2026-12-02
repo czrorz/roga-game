@@ -686,10 +686,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         higherStake: { fromRound: 11, amount: 2 },
         lossMultiplier: 2,
         handLimits: [
-          { through: 7, limit: 5 },
-          { through: 9, limit: 6 },
-          { through: 11, limit: 7 },
-          { through: 14, limit: 8 },
+          { through: 1, limit: 1 },
+          { through: 3, limit: 2 },
+          { through: 5, limit: 3 },
+          { through: 7, limit: 4 },
+          { through: 9, limit: 5 },
+          { through: 11, limit: 6 },
+          { through: 13, limit: 7 },
+          { through: 15, limit: 8 },
           { through: 18, limit: 9 },
           { through: 20, limit: 10 },
         ],
@@ -697,7 +701,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         medianSamples: 4096,
         openingProbes: [[[0], [1]]],
         tutorialBoundary: 7,
-        probe: { maxTerms: 3, maxDegree: 3, maxLetters: 6, decay: .65 },
+        probe: { maxTerms: 3, maxDegree: 3, maxLetters: 6, decay: .65, dieWeights: [1, 1, 1.25, 1.5, 1.75, 2] },
         difficulty: [
           { through: 1, variables: 2, questions: 1, queries: 1, terms: [2, 2], degree: 1 },
           { through: 4, variables: 2, questions: 1, queries: 2, terms: [1, 3], degree: 2 },
@@ -773,6 +777,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           [result[end], result[index]] = [result[index], result[end]];
         }
         return result;
+      }
+
+      function weightedChoice(choices, source) {
+        const totalWeight = choices.reduce((total, choice) => total + choice.weight, 0);
+        let ticket = source() * totalWeight;
+        for (const choice of choices) {
+          ticket -= choice.weight;
+          if (ticket < 0) return choice;
+        }
+        return choices[choices.length - 1];
       }
 
       function termLabel(term) {
@@ -875,18 +889,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           : expression.text;
       }
 
-      function generateDraft(variableCount, savedCandidates = []) {
+      function generateDraft(completedRound, savedCandidates = []) {
+        const previousVariableCount = roundRule(completedRound).variables;
+        const variableCount = roundRule(completedRound + 1).variables;
+        const newVariables = Array.from({ length: variableCount - previousVariableCount },
+          (_, index) => previousVariableCount + index);
+        const coversVariables = (expression, variables) => variables.every((variable) =>
+          expression.terms.some((term) => term.includes(variable)));
         const usedExpressions = new Set(run.deck.map((card) => card.expression.text));
         const retained = savedCandidates.map((card) => {
           const text = card.expression.text;
-          if (usedExpressions.has(text)) return null;
+          if (usedExpressions.has(text) || !coversVariables(card.expression, newVariables)) return null;
           usedExpressions.add(text);
           return card;
         });
         if (retained.length === 3 && retained.every(Boolean)) return savedCandidates;
 
         const used = new Set([...run.deck, ...retained.filter(Boolean)].map((card) => probeKey(card.expression)));
-        const { maxTerms, maxDegree, maxLetters, decay } = settings.probe;
+        const { maxTerms, maxDegree, maxLetters, decay, dieWeights } = settings.probe;
+        const dice = dieWeights.slice(0, variableCount).map((weight, variable) => ({ variable, weight }));
         const pools = monomialPools(variableCount, maxDegree);
         const shapesByLength = new Map();
         for (const shape of degreeShapes(1, maxTerms, maxDegree, 1, maxLetters)) {
@@ -901,17 +922,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           weight: decay ** (length - 1),
         }));
         if (!options.length) throw new Error('The current variables and probe settings cannot produce any candidates.');
-        const totalWeight = options.reduce((total, choice) => total + choice.weight, 0);
         function drawExpression() {
-          let ticket = random.drafts() * totalWeight;
-          let option = options[options.length - 1];
-          for (const choice of options) {
-            ticket -= choice.weight;
-            if (ticket < 0) {
-              option = choice;
-              break;
-            }
-          }
+          const option = weightedChoice(options, random.drafts);
           const counts = option.shapes[integer(0, option.shapes.length - 1, random.drafts)];
           const terms = [];
           for (let degree = 1; degree <= maxDegree; degree++) {
@@ -923,15 +935,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         return Array.from({ length: 3 }, (_, index) => {
           if (retained[index]) return retained[index];
 
+          const requiredVariables = newVariables.length ? newVariables : [weightedChoice(dice, random.drafts).variable];
+          const canDraft = (expression) => coversVariables(expression, requiredVariables) && !used.has(probeKey(expression));
           let expression = drawExpression();
-          for (let attempt = 1; attempt < 96 && used.has(probeKey(expression)); attempt++) {
+          for (let attempt = 1; attempt < 96 && !canDraft(expression); attempt++) {
             expression = drawExpression();
           }
-          if (used.has(probeKey(expression))) {
-            // The current deck sizes always leave unused single-term probes.
-            expression = pools.slice(1, maxLetters + 1).flat()
-              .map((term) => polynomial([term]))
-              .find((candidate) => !used.has(probeKey(candidate)));
+          if (!canDraft(expression)) {
+            const fallbackTerms = pools.slice(1, maxLetters + 1).flat();
+            expression = fallbackTerms.map((term) => polynomial([term])).find(canDraft);
+            if (!expression && maxTerms > 1 && requiredVariables.length <= maxDegree) {
+              expression = fallbackTerms.filter((term) => term.length + requiredVariables.length <= maxLetters)
+                .map((term) => polynomial([requiredVariables, term]))
+                .find((candidate) => candidate && canDraft(candidate));
+            }
           }
           if (!expression) throw new Error('Not enough distinct probes for this draft.');
           used.add(probeKey(expression));
@@ -1115,7 +1132,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           run = saved;
           random = createRandomStreams(seeds);
           if (saved.phase === 'draft') {
-            round.candidates = generateDraft(roundRule(round.number + 1).variables, round.candidates);
+            round.candidates = generateDraft(round.number, round.candidates);
           }
           const input = round.selected && typeof snapshot.input === 'string' ? snapshot.input : '';
           render(false, input);
@@ -1368,7 +1385,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         } else {
           round.candidates = round.number === 1
             ? tutorialDraft.map(({ probe }) => newCard(probe))
-            : generateDraft(roundRule(round.number + 1).variables);
+            : generateDraft(round.number);
           run.phase = 'draft';
         }
         render(true);
