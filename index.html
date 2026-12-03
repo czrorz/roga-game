@@ -133,7 +133,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     button, input { font: inherit; }
     button { position: relative; color: inherit; cursor: pointer; }
     button:disabled { cursor: default; }
-    button:enabled:hover::before {
+    button:enabled:not(.masthead-pause):hover::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -158,22 +158,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       --gutter-width: calc((100% - var(--shell-width)) / 2);
       --outer-shade: rgb(74 54 37 / .40);
       --inner-shade: rgb(74 54 37 / .10);
-      --scene-light:
-        linear-gradient(
-          90deg,
-          var(--outer-shade), var(--inner-shade) var(--gutter-width),
-          transparent var(--gutter-width) calc(100% - var(--gutter-width)),
-          var(--inner-shade) calc(100% - var(--gutter-width)), var(--outer-shade)
-        ),
-        radial-gradient(
-          ellipse min(48vw, 35rem) 48% at calc(50% - min(20vw, 15rem)) 23%,
-          rgb(255 229 183 / .70), rgb(255 229 183 / .32) 48%, transparent
-        ),
-        radial-gradient(
-          ellipse min(48vw, 35rem) 48% at calc(50% + min(20vw, 15rem)) 23%,
-          rgb(255 229 183 / .62), rgb(255 229 183 / .28) 48%, transparent
-        ),
-        var(--shadow);
+      --lamp-strength: 1;
       position: fixed;
       inset: 0;
       height: 100vh;
@@ -183,12 +168,30 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       isolation: isolate;
       background: #fff;
     }
+    .viewport:has(.pause-dialog[open]) { --lamp-strength: .50; }
     .viewport::after, .pause-guide-frame::after, .pause-dialog .control::after {
       content: "";
       position: absolute;
       inset: 0;
       z-index: 1;
-      background: var(--scene-light);
+      background:
+        radial-gradient(
+          ellipse min(48vw, 35rem) 48% at calc(50% - min(20vw, 15rem)) 23%,
+          rgb(255 229 183 / calc(.70 * var(--lamp-strength))),
+          rgb(255 229 183 / calc(.32 * var(--lamp-strength))) 48%, transparent
+        ),
+        radial-gradient(
+          ellipse min(48vw, 35rem) 48% at calc(50% + min(20vw, 15rem)) 23%,
+          rgb(255 229 183 / calc(.62 * var(--lamp-strength))),
+          rgb(255 229 183 / calc(.28 * var(--lamp-strength))) 48%, transparent
+        ),
+        linear-gradient(
+          90deg,
+          var(--outer-shade), var(--inner-shade) var(--gutter-width),
+          transparent var(--gutter-width) calc(100% - var(--gutter-width)),
+          var(--inner-shade) calc(100% - var(--gutter-width)), var(--outer-shade)
+        ),
+        var(--shadow);
       mix-blend-mode: multiply;
       pointer-events: none;
     }
@@ -394,10 +397,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       min-height: 0;
       overflow: hidden auto;
       overscroll-behavior: contain;
-      scrollbar-width: none;
       touch-action: pan-y;
     }
-    .panel-scroll::-webkit-scrollbar { display: none; }
+    :is(.panel-scroll, .pause-dialog, .pause-guide) { scrollbar-width: none; }
+    :is(.panel-scroll, .pause-dialog, .pause-guide)::-webkit-scrollbar { display: none; }
     .probe-grid, .query-expression {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -510,7 +513,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       justify-items: center;
       gap: .75rem;
     }
-    .pause-dialog::backdrop { background: rgb(41 35 25 / .10); }
+    .pause-dialog::backdrop { background: transparent; }
     .pause-guide-frame, .pause-dialog .control {
       position: relative;
       isolation: isolate;
@@ -522,12 +525,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       min-block-size: 0;
     }
     .pause-guide-frame::after, .pause-dialog .control::after { background-attachment: fixed; }
+    .pause-guide-frame::after { filter: brightness(1.05); }
     .pause-dialog .control::after { inset: -1px; }
     .pause-guide {
       inline-size: 100%;
       padding: clamp(.85rem, 3vw, 1.4rem);
       border: 1px solid var(--rule);
-      background: var(--paper);
+      background: #fff;
       color: var(--ink);
       font: 400 1rem/1.5 var(--inscription);
       text-transform: uppercase;
