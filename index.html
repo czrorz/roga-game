@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, interactive-widget=resizes-content">
-  <meta name="theme-color" content="#eeeade">
+  <meta name="theme-color" content="#c9b9a2">
   <title>Roga</title>
   <!--
 Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel)
@@ -111,12 +111,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     :root {
       color-scheme: light;
-      --paper: #eeeade;
-      --ink: #292319;
-      --quiet: #625648;
-      --rule: #c6bba9;
-      --red: #833829;
-      --tint: #ebe2d3;
+      --paper: #faf8f3;
+      --shadow: #c9b9a2;
+      --ink: #292117;
+      --quiet: #594636;
+      --rule: #8a7259;
+      --red: #713326;
       --inscription: Cinzel, Georgia, "Times New Roman", serif;
       --interface: system-ui, sans-serif;
     }
@@ -126,13 +126,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
     body {
       margin: 0;
-      background: var(--paper);
+      background: var(--shadow);
       color: var(--ink);
       font: 1rem/1.6 var(--interface);
     }
     button, input { font: inherit; }
-    button { color: inherit; cursor: pointer; }
+    button { position: relative; color: inherit; cursor: pointer; }
     button:disabled { cursor: default; }
+    button:enabled:hover::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      backdrop-filter: brightness(1.05);
+      pointer-events: none;
+    }
     :focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
     h1, h2, p, dl, dd, ol { margin: 0; }
 
@@ -147,17 +155,48 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     .viewport {
       --shell-width: min(92%, 64rem);
+      --gutter-width: calc((100% - var(--shell-width)) / 2);
+      --outer-shade: rgb(74 54 37 / .40);
+      --inner-shade: rgb(74 54 37 / .10);
+      --scene-light:
+        linear-gradient(
+          90deg,
+          var(--outer-shade), var(--inner-shade) var(--gutter-width),
+          transparent var(--gutter-width) calc(100% - var(--gutter-width)),
+          var(--inner-shade) calc(100% - var(--gutter-width)), var(--outer-shade)
+        ),
+        radial-gradient(
+          ellipse min(48vw, 35rem) 48% at calc(50% - min(20vw, 15rem)) 23%,
+          rgb(255 229 183 / .70), rgb(255 229 183 / .32) 48%, transparent
+        ),
+        radial-gradient(
+          ellipse min(48vw, 35rem) 48% at calc(50% + min(20vw, 15rem)) 23%,
+          rgb(255 229 183 / .62), rgb(255 229 183 / .28) 48%, transparent
+        ),
+        var(--shadow);
       position: fixed;
       inset: 0;
       height: 100vh;
       height: 100dvh;
       overflow: hidden;
       container-type: size;
+      isolation: isolate;
+      background: #fff;
+    }
+    .viewport::after, .pause-guide-frame::after, .pause-dialog .control::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: var(--scene-light);
+      mix-blend-mode: multiply;
+      pointer-events: none;
     }
     .viewport.is-ended :is(.masthead, .workbench, .save-warning) { display: none; }
     .viewport.is-ended .board { justify-content: center; border: 0; }
     .viewport.is-ended .arena { height: auto; }
     .shell {
+      position: relative;
       display: flex;
       flex-direction: column;
       width: var(--shell-width);
@@ -168,22 +207,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .page-frame { display: none; }
 
     @media (min-width: 56rem) {
-      .viewport:not(.is-ended) {
-        --side-inner: color-mix(in srgb, var(--paper), var(--ink) 5%);
-        --side-outer: color-mix(in srgb, var(--paper), var(--ink) 10%);
-        background: linear-gradient(
-          90deg,
-          var(--side-outer),
-          var(--side-inner) calc((100% - var(--shell-width)) / 2),
-          var(--side-inner) calc((100% + var(--shell-width)) / 2),
-          var(--side-outer)
-        );
-      }
-      .viewport:not(.is-ended) .shell { background: var(--paper); }
       .shell {
         --pillar-band-width: clamp(1.75rem, 3.2vw, 3.5rem);
         --pillar-stripe-span: calc(var(--pillar-band-width) - .5rem - 2px);
-        position: relative;
       }
       @supports (width: round(up, 1px, 1px)) {
         .shell {
@@ -333,7 +359,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       font-variant-numeric: tabular-nums;
       text-align: center;
     }
-    .answer:hover, .card:not(:disabled):hover { background: var(--tint); border-color: var(--red); }
+    .answer:enabled:hover, .card:enabled:hover { border-color: var(--red); }
     .question-stake {
       display: grid;
       flex: 1 0 auto;
@@ -386,14 +412,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       min-width: 0;
       padding: .32rem .18rem;
       border: 2px solid var(--rule);
-      background: var(--paper);
+      background: transparent;
       font-size: 1.12rem;
       line-height: 1.22;
-      transition: background-color .15s, border-color .15s;
+      transition: border-color .15s;
     }
-    .card[aria-pressed="true"] { background: var(--tint); border-color: var(--red); }
-    .card:disabled { background: transparent; color: var(--quiet); }
+    .card[aria-pressed="true"] { border-color: var(--red); }
+    .card:disabled { color: var(--quiet); }
     .card.is-undrawn { border-color: transparent; opacity: .5; }
+    .probe-grid.is-drafting .card:disabled:not(.is-undrawn) { color: var(--ink); }
     .query-form { flex: none; margin-top: .65rem; }
     .query-expression { align-items: center; }
     .query-label {
@@ -466,10 +493,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       border: 1px solid var(--rule);
       font-size: .9rem;
     }
-    .control:hover { background: var(--tint); border-color: var(--red); }
+    .control:enabled:hover { border-color: var(--red); }
     .control.inscribed { font-family: var(--inscription); letter-spacing: .085em; }
     .control.primary { color: var(--paper); background: var(--ink); border-color: var(--ink); inline-size: max(8rem, 7.5em); }
-    .control.primary:hover { background: var(--red); border-color: var(--red); }
     .pause-dialog {
       inline-size: min(34rem, calc(100% - 1.5rem));
       max-inline-size: none;
@@ -485,6 +511,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       gap: .75rem;
     }
     .pause-dialog::backdrop { background: rgb(41 35 25 / .10); }
+    .pause-guide-frame, .pause-dialog .control {
+      position: relative;
+      isolation: isolate;
+    }
+    .pause-guide-frame {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr);
+      inline-size: 100%;
+      min-block-size: 0;
+    }
+    .pause-guide-frame::after, .pause-dialog .control::after { background-attachment: fixed; }
+    .pause-dialog .control::after { inset: -1px; }
     .pause-guide {
       inline-size: 100%;
       padding: clamp(.85rem, 3vw, 1.4rem);
@@ -591,8 +629,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     .draft .stage-title { font-size: clamp(1.25rem, 2.85vw, 1.9rem); }
     .draft-options {
-      /* Match the content width of one workbench column. */
-      width: calc(50% + var(--arena-inline-padding) - 2 * var(--workbench-inline-padding));
+      --draft-gap: .9rem;
+      /* Keep the width of the cards when adding the two gaps. */
+      width: min(100%, calc(50% + var(--arena-inline-padding) - 2 * var(--workbench-inline-padding) + 2 * var(--draft-gap)));
+      column-gap: var(--draft-gap);
       margin: .8rem auto 0;
       font-size: var(--workbench-font-size);
     }
@@ -668,12 +708,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </div>
     <p id="save-warning" class="save-warning" role="status" hidden>Save unavailable.</p>
     <dialog id="pause-dialog" class="pause-dialog" aria-label="Pause menu" autofocus>
-      <section class="pause-guide" aria-labelledby="guide-heading" tabindex="0">
-        <h2 id="guide-heading">How to play</h2>
-        <p>Each letter has a hidden value from 1 to 6 for the round. The target and the probes are polynomials in those letters.</p>
-        <p>Pick a probe, type a number, and press Enter to see if the probe's value is above it.</p>
-        <p>Bet left if you think the target is at or below the middle number, or right otherwise.</p>
-      </section>
+      <div class="pause-guide-frame">
+        <section class="pause-guide" aria-labelledby="guide-heading" tabindex="0">
+          <h2 id="guide-heading">How to play</h2>
+          <p>Each letter has a hidden value from 1 to 6 for the round. The target and the probes are polynomials in those letters.</p>
+          <p>Pick a probe, type a number, and press Enter to see if the probe's value is above it.</p>
+          <p>Bet left if you think the target is at or below the middle number, or right otherwise.</p>
+        </section>
+      </div>
       <button id="confirm-restart" class="control primary inscribed" type="button" aria-label="Abandon this run and start over"><span lang="la">ITERVM</span></button>
     </dialog>
   </main>
@@ -1270,6 +1312,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const round = run.round;
         const enabled = run.phase === 'question' && round.remaining > 0;
         const drawn = new Set(round.hand);
+        hand.classList.toggle('is-drafting', run.phase === 'draft');
         hand.replaceChildren(...run.deck.map((card) => {
           const undrawn = !drawn.has(card);
           const button = cardButton(card);
