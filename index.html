@@ -422,8 +422,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     .card[aria-pressed="true"] { border-color: var(--red); }
     .card:disabled { color: var(--quiet); }
-    .card.is-undrawn { border-color: transparent; opacity: .5; }
-    .probe-grid.is-drafting .card:disabled:not(.is-undrawn) { color: var(--ink); }
+    .card.is-unavailable { border-color: transparent; opacity: .5; }
+    .probe-grid.is-drafting .card:disabled:not(.is-unavailable) { color: var(--ink); }
     .query-form { flex: none; margin-top: .65rem; }
     .query-expression { align-items: center; }
     .query-label {
@@ -716,7 +716,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <section class="pause-guide" aria-labelledby="guide-heading" tabindex="0">
           <h2 id="guide-heading">How to play</h2>
           <p>Each letter has a hidden value from 1 to 6 for the round. The target and the probes are polynomials in those letters.</p>
-          <p>Pick a probe, type a number, and press Enter to see if the probe's value is above it.</p>
+          <p>You have a limited number of queries each round. Pick a probe, type a number, and press Enter to see if the probe's value is above it.</p>
           <p>Bet left if you think the target is at or below the middle number, or right otherwise.</p>
         </section>
       </div>
@@ -1314,18 +1314,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
       function renderHand() {
         const round = run.round;
-        const enabled = run.phase === 'question' && round.remaining > 0;
+        const queryPhase = run.phase === 'question';
+        const exhausted = round.remaining === 0;
         const drawn = new Set(round.hand);
         hand.classList.toggle('is-drafting', run.phase === 'draft');
         hand.replaceChildren(...run.deck.map((card) => {
-          const undrawn = !drawn.has(card);
+          const unavailable = exhausted || !drawn.has(card);
           const button = cardButton(card);
-          button.disabled = !enabled || undrawn;
-          button.classList.toggle('is-undrawn', undrawn);
+          button.disabled = !queryPhase || unavailable;
+          button.classList.toggle('is-unavailable', unavailable);
           button.dataset.cardId = card.id;
           button.setAttribute('aria-label', `Probe ${card.expression.text}`);
           button.setAttribute('aria-pressed', String(round.selected === card));
-          if (!undrawn) button.addEventListener('click', () => selectProbe(round, card));
+          if (!button.disabled) button.addEventListener('click', () => selectProbe(round, card));
           return button;
         }));
       }
