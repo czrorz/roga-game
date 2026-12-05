@@ -422,7 +422,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     .card[aria-pressed="true"] { border-color: var(--red); }
     .card:disabled { color: var(--quiet); }
-    .card.is-unavailable { border-color: transparent; opacity: .5; }
+    .card.is-unavailable { border-color: transparent; }
     .probe-grid.is-drafting .card:disabled:not(.is-unavailable) { color: var(--ink); }
     .query-form { flex: none; margin-top: .65rem; }
     .query-expression { align-items: center; }
@@ -1105,10 +1105,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         return { id: run.nextCardId++, expression };
       }
 
+      function drawHand(deck, limit, variableCount) {
+        if (deck.length <= limit) return deck.slice();
+
+        const variablesIn = (cards) => new Set(cards.flatMap((card) => card.expression.terms.flat()));
+        const available = variablesIn(deck);
+        // An older deck may lack a variable if it passed a draft before new variables were required.
+        const required = Array.from({ length: variableCount }, (_, index) => index)
+          .filter((variable) => available.has(variable));
+
+        while (true) {
+          const hand = [];
+          for (const [index, card] of deck.entries()) {
+            const needed = limit - hand.length;
+            if (random.hands() * (deck.length - index) < needed) hand.push(card);
+            if (hand.length === limit) break;
+          }
+          const covered = variablesIn(hand);
+          if (required.every((variable) => covered.has(variable))) return hand;
+        }
+      }
+
       function beginRound(number, deck = run.deck) {
         const rule = roundRule(number);
         const { limit: handLimit } = settings.handLimits.find(({ through }) => number <= through);
-        const hand = shuffled(deck, random.hands).slice(0, handLimit);
+        const hand = drawHand(deck, handLimit, rule.variables);
         const nextRound = {
           number,
           rule,
