@@ -133,7 +133,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     button, input { font: inherit; }
     button { position: relative; color: inherit; cursor: pointer; }
     button:disabled { cursor: default; }
-    button:enabled:not(.masthead-pause):hover::before {
+    button:enabled:not(.masthead-pause, .auto-query-toggle):hover::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -372,6 +372,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 
     .workbench {
+      --workbench-block-padding: clamp(.65rem, 1.9vh, 1.35rem);
+      position: relative;
       display: grid;
       flex: 1 1 0;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -385,7 +387,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       flex-direction: column;
       min-width: 0;
       min-height: 0;
-      padding: clamp(.65rem, 1.9vh, 1.35rem) var(--workbench-inline-padding);
+      padding: var(--workbench-block-padding) var(--workbench-inline-padding);
     }
     .workbench > [aria-labelledby="probe-heading"] {
       --probe-column-spread: .3rem;
@@ -393,6 +395,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     .section-heading { flex: none; text-align: center; font-weight: 500; letter-spacing: .15em; }
     .section-heading.inscribed { font-family: var(--inscription); font-weight: 400; }
+    .auto-query-toggle {
+      position: absolute;
+      inset-block-start: var(--workbench-block-padding);
+      inset-inline-start: 50%;
+      transform: translateX(-50%);
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: color-mix(in srgb, var(--quiet) 92%, var(--paper));
+    }
     .panel-scroll {
       min-height: 0;
       overflow: hidden auto;
@@ -656,7 +668,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .arena { --arena-padding: .25rem; }
       .target { margin-block-end: .35rem; font-size: clamp(1.35rem, 6.6cqh, 1.85rem); }
       .answer, .control.primary { min-height: 2.4rem; padding-block: .3rem; }
-      .workbench > section { padding-block: .25rem; }
+      .workbench { --workbench-block-padding: .25rem; }
       .query-form { margin-top: .35rem; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -684,6 +696,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="board">
         <section id="arena" class="arena" tabindex="-1" aria-label="Arena"></section>
         <aside class="workbench" aria-label="Probes and evidence">
+          <button id="auto-query" class="section-heading inscribed auto-query-toggle" type="button" aria-label="SPONTE, automatic queries. Switch to manual"><span lang="la">SPONTE</span></button>
           <section aria-labelledby="probe-heading">
             <h2 id="probe-heading" class="section-heading inscribed" aria-label="Probes"><span lang="la">SPECILLA</span></h2>
             <div id="hand" class="probe-grid panel-scroll" tabindex="0" role="group" aria-labelledby="probe-heading"></div>
@@ -716,7 +729,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <section class="pause-guide" aria-labelledby="guide-heading" tabindex="0">
           <h2 id="guide-heading">How to play</h2>
           <p>Each letter has a hidden value from 1 to 6 for the round. The target and the probes are polynomials in those letters.</p>
-          <p>You have a limited number of queries each round. Pick a probe, type a number, and press Enter to see if the probe's value is above it.</p>
+          <p>You have a limited number of queries each round. In <span lang="la">SPONTE</span>, picking a probe spends a query immediately. In <span lang="la">MANV</span>, pick a probe, type a number, and press Enter to see if the probe's value is above it.</p>
           <p>Bet left if you think the target is at or below the middle number, or right otherwise.</p>
         </section>
       </div>
@@ -806,6 +819,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const arena = get('arena');
       const openPause = get('open-pause');
       const pauseDialog = get('pause-dialog');
+      const autoQueryToggle = get('auto-query');
       const hand = get('hand');
       const queryForm = get('query-form');
       const queryLabel = get('query-label');
@@ -817,6 +831,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const saveWarning = get('save-warning');
       let run;
       let random;
+      let queryCandidates = null;
+      let automaticQueries = true;
 
       function createRandomStreams(savedSeeds) {
         const seeds = new Uint32Array(5);
@@ -1147,6 +1163,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         run.deck = deck;
         run.round = nextRound;
         run.phase = 'question';
+        queryCandidates = null;
       }
 
       function startGame(focusArena = false) {
@@ -1158,7 +1175,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
 
       function saveGame() {
-        const snapshot = { run, seeds: [...random.seeds], input: threshold.value };
+        const snapshot = { run, seeds: [...random.seeds], input: threshold.value, manualQueries: !automaticQueries };
         if (!history.state?.[saveKey]) {
           try {
             localStorage.setItem(saveKey, JSON.stringify(snapshot));
@@ -1224,8 +1241,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           const restoredHand = round.hand.map((card) => cardsById.get(card?.id));
           if (restoredHand.some((card) => !card)) return false;
           const selected = restoredHand.find((card) => card.id === round.selected?.id);
+          automaticQueries = snapshot.manualQueries !== true;
           round.hand = restoredHand;
-          round.selected = saved.phase === 'question' && round.remaining > 0 ? selected || null : null;
+          round.selected = !automaticQueries && saved.phase === 'question' && round.remaining > 0 ? selected || null : null;
 
           run = saved;
           random = createRandomStreams(seeds);
@@ -1242,6 +1260,70 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
       function statement(expression, boundary, above) {
         return { expression, symbol: above ? '>' : '<', limit: above ? boundary : boundary + 1 };
+      }
+
+      function matchesFact(fact, values) {
+        const value = evaluate(fact.expression, values);
+        return fact.symbol === '>' ? value > fact.limit : value < fact.limit;
+      }
+
+      function initialQueryCandidates(round, variableCount) {
+        const [minimum, maximum] = settings.domain;
+        const sides = maximum - minimum + 1;
+        const combinationCount = sides ** variableCount;
+        const candidates = [];
+        for (let index = 0; index < combinationCount; index++) {
+          let combination = index;
+          const values = [];
+          for (let variable = 0; variable < variableCount; variable++) {
+            values.push(minimum + combination % sides);
+            combination = Math.floor(combination / sides);
+          }
+          if (round.observations.every(({ fact }) => matchesFact(fact, values))) candidates.push(values);
+        }
+        return candidates;
+      }
+
+      function automaticBoundary(round, expression) {
+        const variableCount = round.rule?.variables ?? roundRule(round.number).variables;
+        queryCandidates ??= initialQueryCandidates(round, variableCount);
+        const target = round.questions[round.questionIndex];
+        const maximum = evaluate(expression, Array(variableCount).fill(settings.domain[1]));
+        const leftBets = new Uint32Array(maximum + 1);
+        const rightBets = new Uint32Array(maximum + 1);
+        let totalRight = 0;
+        for (const values of queryCandidates) {
+          const value = evaluate(expression, values);
+          if (evaluate(target.expression, values) > target.boundary) {
+            rightBets[value]++;
+            totalRight++;
+          } else {
+            leftBets[value]++;
+          }
+        }
+        const totalLeft = queryCandidates.length - totalRight;
+
+        let leftBetsAtMost = 0;
+        let rightBetsAtMost = 0;
+        let bestBoundary = 0;
+        let bestCorrect = -1;
+        let bestBalance = -1;
+        for (let boundary = 0; boundary <= maximum; boundary++) {
+          if (leftBets[boundary] + rightBets[boundary] === 0) continue;
+          leftBetsAtMost += leftBets[boundary];
+          rightBetsAtMost += rightBets[boundary];
+          // Count correct bets when each possible query result leads to its majority bet.
+          const correct = Math.max(leftBetsAtMost, rightBetsAtMost)
+            + Math.max(totalLeft - leftBetsAtMost, totalRight - rightBetsAtMost);
+          const atMost = leftBetsAtMost + rightBetsAtMost;
+          const balance = Math.min(atMost, queryCandidates.length - atMost);
+          if (correct > bestCorrect || (correct === bestCorrect && balance > bestBalance)) {
+            bestBoundary = boundary;
+            bestCorrect = correct;
+            bestBalance = balance;
+          }
+        }
+        return bestBoundary;
       }
 
       function roman(value) {
@@ -1346,7 +1428,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           button.classList.toggle('is-unavailable', unavailable);
           button.dataset.cardId = card.id;
           button.setAttribute('aria-label', `Probe ${card.expression.text}`);
-          button.setAttribute('aria-pressed', String(round.selected === card));
+          if (!automaticQueries) button.setAttribute('aria-pressed', String(round.selected === card));
           if (!button.disabled) button.addEventListener('click', () => selectProbe(round, card));
           return button;
         }));
@@ -1377,10 +1459,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         evidenceScroll.scrollTop = evidenceScroll.scrollHeight;
       }
 
-      function syncQueryForm() {
+      function syncQueryControls() {
+        autoQueryToggle.firstElementChild.textContent = automaticQueries ? 'SPONTE' : 'MANV';
+        autoQueryToggle.setAttribute('aria-label', automaticQueries
+          ? 'SPONTE, automatic queries. Switch to manual'
+          : 'MANV, manual queries. Switch to automatic');
         const round = run.round;
         const canQuery = run.phase === 'question' && round.remaining > 0;
-        queryForm.hidden = !canQuery || !round.selected;
+        queryForm.hidden = automaticQueries || !canQuery || !round.selected;
         if (!queryForm.hidden) {
           queryLabel.replaceChildren(formula(round.selected.expression), element('span', 'relation', '>'));
         }
@@ -1388,6 +1474,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
       function selectProbe(round, card) {
         if (run.phase !== 'question' || run.round !== round || round.remaining === 0 || !round.hand.includes(card)) return;
+        if (automaticQueries) {
+          queryProbe(round, card.expression, automaticBoundary(round, card.expression));
+          return;
+        }
         if (round.selected !== card) {
           round.selected = card;
           threshold.value = '';
@@ -1395,7 +1485,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         for (const button of hand.children) {
           button.setAttribute('aria-pressed', String(button.dataset.cardId === String(card.id)));
         }
-        syncQueryForm();
+        syncQueryControls();
         saveGame();
         threshold.focus({ preventScroll: true });
       }
@@ -1403,6 +1493,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       function recordObservation(kind, fact) {
         const round = run.round;
         round.observations.push({ kind, fact, question: round.questionIndex + 1 });
+        if (queryCandidates !== null) {
+          queryCandidates = queryCandidates.filter((values) => matchesFact(fact, values));
+        }
       }
 
       function limitThresholdInput(input) {
@@ -1412,13 +1505,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       function submitQuery(event) {
         event.preventDefault();
         const round = run.round;
-        if (run.phase !== 'question' || !round.selected || round.remaining === 0) return;
+        if (automaticQueries || run.phase !== 'question' || !round.selected || round.remaining === 0) return;
 
         const input = threshold.value;
         if (!/^\d{1,6}$/.test(input)) return;
-        const boundary = Number(input);
+        queryProbe(round, round.selected.expression, Number(input));
+      }
 
-        const expression = round.selected.expression;
+      function queryProbe(round, expression, boundary) {
         const fact = statement(expression, boundary, evaluate(expression, round.values) > boundary);
         round.remaining--;
         recordObservation('probe', fact);
@@ -1427,14 +1521,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           round.selected = null;
           renderHand();
         }
-        syncQueryForm();
+        syncQueryControls();
         renderStatus();
         renderEvidence();
         fitViewport();
         saveGame();
         announcement.textContent = `${inequalityText(fact)}. Queries remaining: ${round.remaining}.`;
-        if (round.remaining > 0) threshold.focus({ preventScroll: true });
-        else arena.focus({ preventScroll: true });
+        if (round.remaining === 0) arena.focus({ preventScroll: true });
+        else if (!queryForm.hidden) threshold.focus({ preventScroll: true });
       }
 
       function questionView(round) {
@@ -1567,7 +1661,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         renderHand();
         renderEvidence();
         threshold.value = limitThresholdInput(input);
-        syncQueryForm();
+        syncQueryControls();
         announcement.textContent = '';
         fitViewport();
         if (focusArena) {
@@ -1618,6 +1712,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       openPause.addEventListener('click', () => pauseDialog.showModal());
       pauseDialog.addEventListener('click', (event) => {
         if (event.target === pauseDialog) pauseDialog.close();
+      });
+      autoQueryToggle.addEventListener('click', () => {
+        automaticQueries = !automaticQueries;
+        if (automaticQueries && run.round.selected) {
+          run.round.selected = null;
+          threshold.value = '';
+        }
+        renderHand();
+        syncQueryControls();
+        fitViewport();
+        saveGame();
       });
       get('confirm-restart').addEventListener('click', () => {
         pauseDialog.close();
