@@ -588,12 +588,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .inequality > .relation { font-family: Georgia, serif; text-align: center; }
     .inequality > .number { justify-self: start; width: max-content; }
 
-    .resolution {
+    .resolution, .resolution-details {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       justify-items: center;
       gap: .18rem;
     }
+    .resolution-details { position: relative; width: 100%; }
+    .review-cycle {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+    button.review-cycle:enabled:hover::before { content: none; }
     .stage-title { font: 400 clamp(1.6rem, 3.65vw, 2.6rem)/1.2 var(--inscription); letter-spacing: .07em; }
     .resolution-balance { font: 400 clamp(1.08rem, 2.2vw, 1.3rem)/1.25 var(--inscription); }
     .round-values, .round-equation {
@@ -628,6 +639,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .round-equation { align-items: baseline; gap: .33em; }
     .round-equation > .formula { flex-wrap: nowrap; }
     .round-equation > .relation { font-family: Georgia, serif; }
+    .resolution .question-return { margin-inline-start: .65em; font-size: .74em; }
     .resolution > .control { margin-top: .35rem; }
     .resolution.round-end > .control { margin-top: .15rem; }
     .answer, .control.primary {
@@ -646,8 +658,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .draft .stage-title { font-size: clamp(1.25rem, 2.85vw, 1.9rem); }
     .draft-options {
       --draft-gap: .9rem;
-      /* Keep the width of the cards when adding the two gaps. */
-      width: min(100%, calc(50% + var(--arena-inline-padding) - 2 * var(--workbench-inline-padding) + 2 * var(--draft-gap)));
+      /* Match the width of the three-column hand cards. */
+      grid-template-columns: repeat(var(--draft-count), minmax(0, 1fr));
+      width: min(100%, calc((50% + var(--arena-inline-padding) - 2 * var(--workbench-inline-padding)) * var(--draft-count) / 3 + (var(--draft-count) - 1) * var(--draft-gap)));
       column-gap: var(--draft-gap);
       margin: .8rem auto 0;
       font-size: var(--workbench-font-size);
@@ -728,6 +741,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="pause-guide-frame">
         <section class="pause-guide" aria-labelledby="guide-heading" tabindex="0">
           <h2 id="guide-heading">How to play</h2>
+          <p>Ask and bet!</p>
           <p>Each letter has a hidden value from 1 to 6 for the round. The target and the probes are polynomials in those letters.</p>
           <p>You have a limited number of queries each round. In <span lang="la">SPONTE</span>, picking a probe spends a query immediately. In <span lang="la">MANV</span>, pick a probe, type a number, and press Enter to see if the probe's value is above it.</p>
           <p>Bet left if you think the target is at or below the middle number, or right otherwise.</p>
@@ -751,10 +765,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   <template id="resolution-template">
     <div class="resolution">
-      <h2 class="stage-title"></h2>
-      <p class="resolution-balance" hidden></p>
-      <p class="round-values result-line" hidden></p>
-      <p class="round-equation result-line" hidden></p>
+      <div class="resolution-details">
+        <h2 class="stage-title"></h2>
+        <p class="resolution-balance" hidden></p>
+        <p class="round-values result-line" hidden></p>
+        <p class="round-equation result-line" hidden></p>
+        <button class="review-cycle" type="button" aria-label="Show next question result" hidden></button>
+      </div>
       <button class="control primary" type="button"></button>
     </div>
   </template>
@@ -762,7 +779,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <template id="draft-template">
     <div class="draft">
       <h2 class="stage-title" aria-label="Choose one probe"><span lang="la">ELIGE SPECILLVM</span></h2>
-      <div class="draft-options probe-grid" aria-label="Choose one of three probes"></div>
+      <div class="draft-options probe-grid" role="group"></div>
     </div>
   </template>
 
@@ -771,9 +788,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       'use strict';
 
       const settings = {
-        rounds: 20,
-        startingCapital: 1,
-        higherStake: { fromRound: 11, amount: 2 },
+        rounds: 15,
+        draftSizes: [2, 3, 4, 5, 5],
+        startingCapital: 2,
+        stakes: [
+          { through: 8, amount: 1 },
+          { through: 12, amount: 2 },
+          { through: 15, amount: 4 },
+        ],
         lossMultiplier: 2,
         handLimits: [
           { through: 1, limit: 1 },
@@ -784,21 +806,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           { through: 11, limit: 6 },
           { through: 13, limit: 7 },
           { through: 15, limit: 8 },
-          { through: 18, limit: 9 },
-          { through: 20, limit: 10 },
         ],
         domain: [1, 6],
         medianSamples: 4096,
         openingProbes: [[[0], [1]]],
         tutorialBoundary: 7,
-        probe: { maxTerms: 3, maxDegree: 3, maxLetters: 6, decay: .65, dieWeights: [1, 1, 1.25, 1.5, 1.75, 2] },
+        probe: { maxTerms: 3, maxDegree: 2, maxLetters: 6, decay: .65, dieWeights: [1, 1, 1.25, 1.5, 1.75, 2] },
         difficulty: [
           { through: 1, variables: 2, questions: 1, queries: 1, terms: [2, 2], degree: 1 },
-          { through: 4, variables: 2, questions: 1, queries: 2, terms: [1, 3], degree: 2 },
-          { through: 8, variables: 3, questions: 2, queries: 4, terms: [2, 4], degree: 2 },
-          { through: 12, variables: 4, questions: 2, queries: 5, terms: [2, 5], degree: 3 },
-          { through: 16, variables: 5, questions: 3, queries: 6, terms: [2, 6], degree: 3 },
-          { through: 20, variables: 6, questions: 3, queries: 6, terms: [2, 6], degree: 3 },
+          { through: 3, variables: 2, questions: 1, queries: 2, terms: [1, 3], degree: 2 },
+          { through: 6, variables: 3, questions: 2, queries: 2, terms: [2, 4], degree: 2 },
+          { through: 9, variables: 4, questions: 2, queries: 3, terms: [2, 5], degree: 3 },
+          { through: 12, variables: 5, questions: 3, queries: 4, terms: [2, 6], degree: 3 },
+          { through: 15, variables: 6, questions: 3, queries: 4, terms: [2, 6], degree: 3 },
         ],
       };
 
@@ -812,7 +832,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         [0, 2, 4, 6, 8],
         [0, 2, 3, 5, 6, 8],
       ];
-      const saveKey = 'conicio.run.v2';
+      const saveKey = 'conicio.run.v3';
       const get = (id) => document.getElementById(id);
       const viewport = get('viewport');
       const shell = viewport.firstElementChild;
@@ -897,15 +917,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         return { terms: ordered.map((term) => term.variables), labels, text: labels.join(' + ') };
       }
 
-      const tutorialDraft = [
-        { probe: [[0]], target: [[0, 0], [1]], boundary: 16 },
-        { probe: [[1]], target: [[0], [1, 1]], boundary: 16 },
-        { probe: [[0, 0], [1]], target: [[0], [0, 0], [1]], boundary: 19 },
-      ].map(({ probe, target, boundary }) => ({
-        probe: polynomial(probe),
-        question: { expression: polynomial(target), boundary },
-      }));
-
       function evaluate(expression, values) {
         let sum = 0;
         for (const term of expression.terms) {
@@ -983,6 +994,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
 
       function generateDraft(completedRound, savedCandidates = []) {
+        const draftSize = settings.draftSizes[Math.floor((completedRound - 1) / 3)];
         const previousVariableCount = roundRule(completedRound).variables;
         const variableCount = roundRule(completedRound + 1).variables;
         const newVariables = Array.from({ length: variableCount - previousVariableCount },
@@ -990,13 +1002,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const coversVariables = (expression, variables) => variables.every((variable) =>
           expression.terms.some((term) => term.includes(variable)));
         const usedExpressions = new Set(run.deck.map((card) => card.expression.text));
-        const retained = savedCandidates.map((card) => {
+        const retained = savedCandidates.slice(0, draftSize).map((card) => {
           const text = card.expression.text;
           if (usedExpressions.has(text) || !coversVariables(card.expression, newVariables)) return null;
           usedExpressions.add(text);
           return card;
         });
-        if (retained.length === 3 && retained.every(Boolean)) return savedCandidates;
+        if (retained.length === draftSize && retained.every(Boolean)) return retained;
 
         const used = new Set([...run.deck, ...retained.filter(Boolean)].map((card) => probeKey(card.expression)));
         const { maxTerms, maxDegree, maxLetters, decay, dieWeights } = settings.probe;
@@ -1025,7 +1037,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           return polynomial(terms);
         }
 
-        return Array.from({ length: 3 }, (_, index) => {
+        return Array.from({ length: draftSize }, (_, index) => {
           if (retained[index]) return retained[index];
 
           const requiredVariables = newVariables.length ? newVariables : [weightedChoice(dice, random.drafts).variable];
@@ -1099,15 +1111,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         return rule;
       }
 
-      function createQuestions(number, rule, deck, hand) {
+      function createQuestions(number, rule, hand) {
         if (number === 1) return [{ expression: polynomial([[0], [1]]), boundary: settings.tutorialBoundary }];
-        if (number === 2) {
-          const chosenProbe = deck[deck.length - 1].expression.text;
-          const lesson = tutorialDraft.find(({ probe }) => probe.text === chosenProbe);
-          if (lesson) return [lesson.question];
-          // A first-round draft from an older save may have different probes.
-        }
-        const used = new Set(number >= 4 ? hand.map((card) => card.expression.text) : []);
+        // On two six-sided dice AB > 16 exactly when the opening probe A+B > 8.
+        if (number === 2) return [{ expression: polynomial([[0, 1]]), boundary: 16 }];
+        const used = new Set(hand.map((card) => card.expression.text));
         const shapes = degreeShapes(...rule.terms, rule.degree, rule.variables, rule.terms[1] * rule.degree);
         return Array.from({ length: rule.questions }, () => {
           const expression = generateTarget(rule, shapes, used);
@@ -1145,17 +1153,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       function beginRound(number, deck = run.deck) {
         const rule = roundRule(number);
         const { limit: handLimit } = settings.handLimits.find(({ through }) => number <= through);
-        const hand = drawHand(deck, handLimit, rule.variables);
+        const hand = number % 3 === 1 ? deck.slice() : drawHand(deck, handLimit, rule.variables);
         const nextRound = {
           number,
           rule,
-          stake: number >= settings.higherStake.fromRound ? settings.higherStake.amount : 1,
+          stake: settings.stakes.find(({ through }) => number <= through).amount,
           values: sampleValues(rule.variables, random.secrets),
-          questions: createQuestions(number, rule, deck, hand),
+          questions: createQuestions(number, rule, hand),
           hand,
           questionIndex: 0,
           remaining: rule.queries,
           observations: [],
+          deferredBets: [],
           selected: null,
           verdict: null,
           candidates: null,
@@ -1210,6 +1219,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         return isSavedExpression(fact?.expression) && ['<', '>'].includes(fact.symbol) && Number.isSafeInteger(fact.limit);
       }
 
+      function isSavedVerdict(verdict) {
+        return isSavedFact(verdict?.fact) && typeof verdict.correct === 'boolean' && Number.isSafeInteger(verdict.capitalChange);
+      }
+
       function restoreGame() {
         try {
           const snapshot = history.state?.[saveKey] ?? JSON.parse(localStorage.getItem(saveKey));
@@ -1231,10 +1244,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           if (!Array.isArray(round.hand) || !round.hand.length) return false;
           if (!Array.isArray(round.observations) || !round.observations.every((entry) => isSavedFact(entry?.fact))) return false;
 
+          if (round.deferredBets != null && (!Array.isArray(round.deferredBets)
+            || !round.deferredBets.every((bet) => typeof bet === 'boolean')
+            || round.deferredBets.length !== round.questionIndex + (saved.phase === 'question' ? 0 : 1))) return false;
           const settling = saved.phase === 'verdict' || saved.phase === 'ended';
-          if (settling && (!isSavedFact(round.verdict?.fact) || typeof round.verdict.correct !== 'boolean'
-            || !Number.isSafeInteger(round.verdict.capitalChange))) return false;
-          if (saved.phase === 'draft' && (!Array.isArray(round.candidates) || round.candidates.length !== 3
+          if (settling && !isSavedVerdict(round.verdict)) return false;
+          if (settling && round.deferredBets?.length > 1) {
+            const results = round.verdict.results;
+            if (!Array.isArray(results) || results.length !== round.questions.length || !results.every(isSavedVerdict)) return false;
+          }
+          if (saved.phase === 'draft' && (!Array.isArray(round.candidates) || !round.candidates.length || round.candidates.length > Math.max(...settings.draftSizes)
             || !round.candidates.every(isSavedCard))) return false;
 
           const cardsById = new Map(saved.deck.map((card) => [card.id, card]));
@@ -1409,8 +1428,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
       function renderStatus() {
         const round = run.round;
+        const questionNumber = Number(arena.firstElementChild?.dataset.reviewQuestion) || round.questionIndex + 1;
         get('round-status').textContent = roman(round.number);
-        get('question-status').textContent = roman(round.questionIndex + 1);
+        get('question-status').textContent = `${roman(questionNumber)} / ${roman(round.questions.length)}`;
         get('query-status').textContent = roman(round.remaining);
         get('aes-status').textContent = roman(run.aes);
       }
@@ -1552,20 +1572,40 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         return view;
       }
 
-      function submitAnswer(round, question, above) {
-        if (run.phase !== 'question' || run.round !== round || round.questions[round.questionIndex] !== question) return;
+      function judgeBet(round, question, above) {
         const actualAbove = evaluate(question.expression, round.values) > question.boundary;
         const correct = above === actualAbove;
-        const fact = statement(question.expression, question.boundary, actualAbove);
+        return {
+          correct,
+          fact: statement(question.expression, question.boundary, actualAbove),
+          capitalChange: correct ? round.stake : -round.stake * settings.lossMultiplier,
+        };
+      }
 
-        const previousCapital = run.aes;
-        const change = correct ? round.stake : -round.stake * settings.lossMultiplier;
-        run.aes = Math.max(0, previousCapital + change);
-        round.verdict = { correct, fact, capitalChange: run.aes - previousCapital };
-        round.selected = null;
-        recordObservation('answer', fact);
-
+      function submitAnswer(round, question, above) {
+        if (run.phase !== 'question' || run.round !== round || round.questions[round.questionIndex] !== question) return;
         const finalQuestion = round.questionIndex + 1 === round.questions.length;
+        round.selected = null;
+        let results;
+        if (round.deferredBets) {
+          round.deferredBets.push(above);
+          if (!finalQuestion) {
+            round.questionIndex++;
+            render(true);
+            return;
+          }
+          results = round.deferredBets.map((bet, index) => judgeBet(round, round.questions[index], bet));
+        } else {
+          results = [judgeBet(round, question, above)];
+        }
+
+        const lastResult = results[results.length - 1];
+        const previousCapital = run.aes;
+        const totalChange = results.reduce((sum, result) => sum + result.capitalChange, 0);
+        run.aes = Math.max(0, previousCapital + totalChange);
+        round.verdict = { ...lastResult, capitalChange: run.aes - previousCapital };
+        if (results.length > 1) round.verdict.results = results;
+        recordObservation('answer', lastResult.fact);
         run.phase = run.aes === 0 || (round.number === settings.rounds && finalQuestion) ? 'ended' : 'verdict';
         render(true);
       }
@@ -1576,10 +1616,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           round.questionIndex++;
           round.verdict = null;
           run.phase = 'question';
+        } else if (round.number > 1 && round.number % 3 === 1) {
+          beginRound(round.number + 1);
         } else {
-          round.candidates = round.number === 1
-            ? tutorialDraft.map(({ probe }) => newCard(probe))
-            : generateDraft(round.number);
+          round.candidates = generateDraft(round.number);
           run.phase = 'draft';
         }
         render(true);
@@ -1587,33 +1627,69 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
       function resolutionView(round) {
         const { verdict } = round;
+        const results = verdict.results;
         const ended = run.phase === 'ended';
         const lastQuestion = round.questionIndex + 1 === round.questions.length;
         const view = viewFrom('resolution-template');
         const title = view.querySelector('h2');
+        const balance = view.querySelector('.resolution-balance');
         if (ended) {
           if (run.aes === 0) setInscription(title, 'DECOXISTI', 'Bankrupt');
           else setInscription(title, 'FINIS', 'Run complete');
-          const balance = view.querySelector('.resolution-balance');
           balance.textContent = `AES ${roman(run.aes)}`;
           balance.hidden = false;
-        } else if (verdict.correct) setInscription(title, 'RECTE', 'Correct');
-        else setInscription(title, 'PERPERAM', 'Incorrect');
+        }
         if (ended || lastQuestion) {
           const values = view.querySelector('.round-values');
           values.append(...round.values.map((value, index) => revealedDie(letters[index], value)));
           values.hidden = false;
-
-          const { expression } = round.questions[round.questionIndex];
-          const equation = view.querySelector('.round-equation');
-          equation.append(
+        }
+        const equation = view.querySelector('.round-equation');
+        function showResult(index) {
+          const result = results ? results[index] : verdict;
+          if (!ended) {
+            if (result.correct) setInscription(title, 'RECTE', 'Correct');
+            else setInscription(title, 'PERPERAM', 'Incorrect');
+          }
+          if (!ended && !lastQuestion) return;
+          const { expression, symbol, limit } = factForDisplay(result.fact);
+          equation.replaceChildren(
             formula(expression),
             element('span', 'relation', '='),
             element('span', 'number', evaluate(expression, round.values)),
+            element('span', 'relation', symbol),
+            element('span', 'number', limit),
           );
+          if (results) {
+            view.dataset.reviewQuestion = String(index + 1);
+            const change = result.capitalChange;
+            const amount = (change < 0 ? '−' : '+') + roman(Math.abs(change));
+            const position = ended ? `${roman(index + 1)} / ${roman(results.length)} ` : '';
+            const payout = element('span', 'question-return', position + amount);
+            const resultLabel = `Question ${index + 1} of ${results.length}. ${result.correct ? 'Correct' : 'Incorrect'}. ${change} AES.`;
+            const payoutLine = ended ? balance : title;
+            if (ended) balance.textContent = `AES ${roman(run.aes)}`;
+            payoutLine.classList.add('result-line');
+            payoutLine.append(payout);
+            payoutLine.setAttribute('aria-label', ended ? `Balance ${run.aes} AES. ${resultLabel}` : resultLabel);
+          }
           equation.hidden = false;
         }
-        const button = view.querySelector('button');
+        let index = 0;
+        showResult(index);
+        if (results) {
+          const cycle = view.querySelector('.review-cycle');
+          cycle.hidden = false;
+          equation.setAttribute('aria-live', 'polite');
+          equation.setAttribute('aria-atomic', 'true');
+          cycle.addEventListener('click', () => {
+            index = (index + 1) % results.length;
+            showResult(index);
+            renderStatus();
+            fitViewport();
+          });
+        }
+        const button = view.querySelector('.control');
         button.classList.add('inscribed');
         if (ended) {
           setInscription(button, 'ITERVM', 'Play again');
@@ -1634,6 +1710,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const view = viewFrom('draft-template');
         const batch = round.candidates;
         const options = view.querySelector('.draft-options');
+        options.style.setProperty('--draft-count', batch.length);
+        options.setAttribute('aria-label', `Choose one of ${batch.length} probes`);
         for (const card of batch) {
           const button = cardButton(card);
           button.setAttribute('aria-label', `Add ${card.expression.text} to your deck`);
